@@ -1,0 +1,43 @@
+{
+  "split": {
+    "n_train": 3228,
+    "dry_train": 16,
+    "n_val": 705,
+    "dry_val": 2,
+    "n_test": 1214,
+    "dry_test": 4
+  },
+  "patch_size": 9,
+  "channels": [
+    "elevation_m",
+    "slope_deg",
+    "profile_curvature",
+    "twi",
+    "drainage_density_km_per_km2",
+    "dist_to_drainage_m",
+    "dist_to_waterbody_m",
+    "aspect_sin",
+    "aspect_cos"
+  ],
+  "seed": 42,
+  "epochs_run": 13,
+  "threshold": 0.5,
+  "class_weights": {
+    "PERENNIAL": 1.0,
+    "DRY": 50.0
+  },
+  "balanced_accuracy": 0.6171487603305785,
+  "precision_dry": 0.05,
+  "recall_dry": 0.25,
+  "f1_dry": 0.08333333333333333,
+  "macro_f1": 0.5370909595119245,
+  "accuracy": 0.9818780889621087,
+  "roc_auc": 0.8442148760330578,
+  "pr_auc_dry": 0.021754630652526148,
+  "confusion_matrix": {
+    "tn": 1191,
+    "fp": 19,
+    "fn": 3,
+    "tp": 1
+  }
+}

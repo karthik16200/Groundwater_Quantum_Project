@@ -1,0 +1,245 @@
+<!DOCTYPE qgis PUBLIC 'http://mrcc.com/qgis.dtd' 'SYSTEM'>
+<qgis projectname="Groundwater Potential Mapping - Anantapur District" version="3.28.0">
+  <homePath path=""/>
+  <title>Quantum-Inspired Deep Learning Models for Mapping of Groundwater Potential - Anantapur District</title>
+  <autotransaction active="0"/>
+  <evaluateDefaultValues active="0"/>
+  <trust active="0"/>
+  <properties>
+    <Paths>
+      <Absolute type="bool">false</Absolute>
+    </Paths>
+  </properties>
+  <projectCrs>
+    <spatialrefsys nativeFormat="Wkt">
+      <wkt>PROJCRS["WGS 84 / UTM zone 43N",BASEGEOGCRS["WGS 84",DATUM["World Geodetic System 1984",ELLIPSOID["WGS 84",6378137,298.257223563,LENGTHUNIT["metre",1]]],PRIMEM["Greenwich",0,ANGLEUNIT["degree",0.0174532925199433]],ID["EPSG",4326]],CONVERSION["UTM zone 43N",METHOD["Transverse Mercator",ID["EPSG",9807]],PARAMETER["Latitude of natural origin",0,ANGLEUNIT["degree",0.0174532925199433],ID["EPSG",8801]],PARAMETER["Longitude of natural origin",75,ANGLEUNIT["degree",0.0174532925199433],ID["EPSG",8802]],PARAMETER["Scale factor at natural origin",0.9996,SCALEUNIT["unity",1],ID["EPSG",8805]],PARAMETER["False easting",500000,LENGTHUNIT["metre",1],ID["EPSG",8806]],PARAMETER["False northing",0,LENGTHUNIT["metre",1],ID["EPSG",8807]]],CS[Cartesian,2],AXIS["(E)",east,ORDER[1],LENGTHUNIT["metre",1]],AXIS["(N)",north,ORDER[2],LENGTHUNIT["metre",1]],USAGE[SCOPE["Engineering survey, topographic mapping."],AREA["Between 72°E and 78°E, northern hemisphere between equator and 84°N, onshore and offshore. India."],BBOX[0,72,84,78]],ID["EPSG",32643]]</wkt>
+      <proj4>+proj=utm +zone=43 +datum=WGS84 +units=m +no_defs</proj4>
+      <srsid>3127</srsid>
+      <srid>32643</srid>
+      <authid>EPSG:32643</authid>
+      <description>WGS 84 / UTM zone 43N</description>
+      <projectionacronym>utm</projectionacronym>
+      <ellipsoidacronym>EPSG:7030</ellipsoidacronym>
+      <geographicflag>false</geographicflag>
+    </spatialrefsys>
+  </projectCrs>
+  <layer-tree-group>
+    <customproperties>
+      <Option/>
+    </customproperties>
+    <layer-tree-group expanded="1" checked="Qt::Checked" name="Validation and Error Data">
+      <layer-tree-layer id="validation_points" expanded="1" checked="Qt::Checked" name="Well Validation Points (n=6076)" patch_size="-1,-1" legend_exp="" legend_split_behavior="0">
+        <customproperties/>
+      </layer-tree-layer>
+    </layer-tree-group>
+    <layer-tree-group expanded="1" checked="Qt::Checked" name="Groundwater Potential Outputs">
+      <layer-tree-layer id="gw_classes_vector" expanded="1" checked="Qt::Checked" name="Potential Zones Polygons (5 Classes)" patch_size="-1,-1" legend_exp="" legend_split_behavior="0">
+        <customproperties/>
+      </layer-tree-layer>
+      <layer-tree-layer id="gw_classes_raster" expanded="0" checked="Qt::Unchecked" name="Potential Zones Raster (1-5 Quintiles)" patch_size="-1,-1" legend_exp="" legend_split_behavior="0">
+        <customproperties/>
+      </layer-tree-layer>
+      <layer-tree-layer id="gw_potential_continuous" expanded="1" checked="Qt::Checked" name="Groundwater Potential Index (Continuous)" patch_size="-1,-1" legend_exp="" legend_split_behavior="0">
+        <customproperties/>
+      </layer-tree-layer>
+      <layer-tree-layer id="gw_uncertainty" expanded="0" checked="Qt::Unchecked" name="Prediction Uncertainty (Ensemble SD)" patch_size="-1,-1" legend_exp="" legend_split_behavior="0">
+        <customproperties/>
+      </layer-tree-layer>
+      <layer-tree-layer id="gw_extrapolation" expanded="0" checked="Qt::Unchecked" name="Extrapolation Distance to Nearest Well" patch_size="-1,-1" legend_exp="" legend_split_behavior="0">
+        <customproperties/>
+      </layer-tree-layer>
+    </layer-tree-group>
+    <layer-tree-group expanded="0" checked="Qt::Unchecked" name="Thematic Environmental Predictors (90m, UTM43N)">
+      <layer-tree-layer id="th_elevation" expanded="0" checked="Qt::Unchecked" name="Elevation (SRTM DEM 90m)" patch_size="-1,-1" legend_exp="" legend_split_behavior="0">
+        <customproperties/>
+      </layer-tree-layer>
+      <layer-tree-layer id="th_slope" expanded="0" checked="Qt::Unchecked" name="Slope (degrees)" patch_size="-1,-1" legend_exp="" legend_split_behavior="0">
+        <customproperties/>
+      </layer-tree-layer>
+      <layer-tree-layer id="th_aspect" expanded="0" checked="Qt::Unchecked" name="Aspect (degrees)" patch_size="-1,-1" legend_exp="" legend_split_behavior="0">
+        <customproperties/>
+      </layer-tree-layer>
+      <layer-tree-layer id="th_twi" expanded="0" checked="Qt::Unchecked" name="Topographic Wetness Index (TWI)" patch_size="-1,-1" legend_exp="" legend_split_behavior="0">
+        <customproperties/>
+      </layer-tree-layer>
+      <layer-tree-layer id="th_curvature" expanded="0" checked="Qt::Unchecked" name="Profile Curvature" patch_size="-1,-1" legend_exp="" legend_split_behavior="0">
+        <customproperties/>
+      </layer-tree-layer>
+      <layer-tree-layer id="th_drainage_density" expanded="0" checked="Qt::Unchecked" name="Drainage Density (km/km2)" patch_size="-1,-1" legend_exp="" legend_split_behavior="0">
+        <customproperties/>
+      </layer-tree-layer>
+      <layer-tree-layer id="th_dist_drainage" expanded="0" checked="Qt::Unchecked" name="Distance to Drainage (m)" patch_size="-1,-1" legend_exp="" legend_split_behavior="0">
+        <customproperties/>
+      </layer-tree-layer>
+      <layer-tree-layer id="th_dist_waterbody" expanded="0" checked="Qt::Unchecked" name="Distance to Waterbody (m)" patch_size="-1,-1" legend_exp="" legend_split_behavior="0">
+        <customproperties/>
+      </layer-tree-layer>
+      <layer-tree-layer id="th_waterbodies" expanded="0" checked="Qt::Unchecked" name="India-WRIS Waterbodies (clipped)" patch_size="-1,-1" legend_exp="" legend_split_behavior="0">
+        <customproperties/>
+      </layer-tree-layer>
+    </layer-tree-group>
+    <layer-tree-group expanded="1" checked="Qt::Checked" name="Study Area Boundary">
+      <layer-tree-layer id="district_boundary_utm" expanded="1" checked="Qt::Checked" name="Anantapur District Boundary (UTM 43N)" patch_size="-1,-1" legend_exp="" legend_split_behavior="0">
+        <customproperties/>
+      </layer-tree-layer>
+      <layer-tree-layer id="district_boundary_wgs84" expanded="0" checked="Qt::Unchecked" name="Anantapur District Boundary (WGS 84)" patch_size="-1,-1" legend_exp="" legend_split_behavior="0">
+        <customproperties/>
+      </layer-tree-layer>
+    </layer-tree-group>
+  </layer-tree-group>
+  <projectlayers>
+    <maplayer type="vector" hasScaleBasedVisibilityFlag="0" autoRefreshTime="0" refreshOnNotifyEnabled="0" readOnly="1">
+      <id>district_boundary_utm</id>
+      <datasource>./derived/Anantapur_Boundary_UTM43N.gpkg|layername=Anantapur_Boundary_UTM43N</datasource>
+      <keywordList><value></value></keywordList>
+      <layername>Anantapur District Boundary (UTM 43N)</layername>
+      <srs>
+        <spatialrefsys nativeFormat="Wkt">
+          <authid>EPSG:32643</authid>
+        </spatialrefsys>
+      </srs>
+      <provider encoding="UTF-8">ogr</provider>
+    </maplayer>
+    <maplayer type="vector" hasScaleBasedVisibilityFlag="0" autoRefreshTime="0" refreshOnNotifyEnabled="0" readOnly="1">
+      <id>district_boundary_wgs84</id>
+      <datasource>./boundaries/anantapur_boundary.gpkg|layername=anantapur_boundary_wgs84</datasource>
+      <keywordList><value></value></keywordList>
+      <layername>Anantapur District Boundary (WGS 84)</layername>
+      <srs>
+        <spatialrefsys nativeFormat="Wkt">
+          <authid>EPSG:4326</authid>
+        </spatialrefsys>
+      </srs>
+      <provider encoding="UTF-8">ogr</provider>
+    </maplayer>
+    <maplayer type="raster" hasScaleBasedVisibilityFlag="0" autoRefreshTime="0" refreshOnNotifyEnabled="0">
+      <id>gw_potential_continuous</id>
+      <datasource>./outputs/Anantapur_Groundwater_Potential_Final.tif</datasource>
+      <layername>Groundwater Potential Index (Continuous)</layername>
+      <srs>
+        <spatialrefsys nativeFormat="Wkt">
+          <authid>EPSG:32643</authid>
+        </spatialrefsys>
+      </srs>
+      <provider>gdal</provider>
+    </maplayer>
+    <maplayer type="raster" hasScaleBasedVisibilityFlag="0" autoRefreshTime="0" refreshOnNotifyEnabled="0">
+      <id>gw_classes_raster</id>
+      <datasource>./outputs/Anantapur_Groundwater_Potential_Classes.tif</datasource>
+      <layername>Potential Zones Raster (1-5 Quintiles)</layername>
+      <srs>
+        <spatialrefsys nativeFormat="Wkt">
+          <authid>EPSG:32643</authid>
+        </spatialrefsys>
+      </srs>
+      <provider>gdal</provider>
+    </maplayer>
+    <maplayer type="vector" hasScaleBasedVisibilityFlag="0" autoRefreshTime="0" refreshOnNotifyEnabled="0" readOnly="1">
+      <id>gw_classes_vector</id>
+      <datasource>./outputs/Anantapur_Groundwater_Potential_Classes.gpkg|layername=Anantapur_Groundwater_Potential_Classes</datasource>
+      <layername>Potential Zones Polygons (5 Classes)</layername>
+      <srs>
+        <spatialrefsys nativeFormat="Wkt">
+          <authid>EPSG:32643</authid>
+        </spatialrefsys>
+      </srs>
+      <provider encoding="UTF-8">ogr</provider>
+    </maplayer>
+    <maplayer type="raster" hasScaleBasedVisibilityFlag="0" autoRefreshTime="0" refreshOnNotifyEnabled="0">
+      <id>gw_uncertainty</id>
+      <datasource>./outputs/Anantapur_Groundwater_Potential_Uncertainty.tif</datasource>
+      <layername>Prediction Uncertainty (Ensemble SD)</layername>
+      <srs>
+        <spatialrefsys nativeFormat="Wkt">
+          <authid>EPSG:32643</authid>
+        </spatialrefsys>
+      </srs>
+      <provider>gdal</provider>
+    </maplayer>
+    <maplayer type="raster" hasScaleBasedVisibilityFlag="0" autoRefreshTime="0" refreshOnNotifyEnabled="0">
+      <id>gw_extrapolation</id>
+      <datasource>./outputs/Anantapur_Extrapolation_Distance_to_Nearest_Well.tif</datasource>
+      <layername>Extrapolation Distance to Nearest Well</layername>
+      <srs>
+        <spatialrefsys nativeFormat="Wkt">
+          <authid>EPSG:32643</authid>
+        </spatialrefsys>
+      </srs>
+      <provider>gdal</provider>
+    </maplayer>
+    <maplayer type="vector" hasScaleBasedVisibilityFlag="0" autoRefreshTime="0" refreshOnNotifyEnabled="0" readOnly="1">
+      <id>validation_points</id>
+      <datasource>../results/predictions/Anantapur_Validation_Points.gpkg|layername=Anantapur_Validation_Points</datasource>
+      <layername>Well Validation Points (n=6076)</layername>
+      <srs>
+        <spatialrefsys nativeFormat="Wkt">
+          <authid>EPSG:32643</authid>
+        </spatialrefsys>
+      </srs>
+      <provider encoding="UTF-8">ogr</provider>
+    </maplayer>
+    <maplayer type="raster" hasScaleBasedVisibilityFlag="0" autoRefreshTime="0" refreshOnNotifyEnabled="0">
+      <id>th_elevation</id>
+      <datasource>./derived/Anantapur_DEM_90m_UTM43N.tif</datasource>
+      <layername>Elevation (SRTM DEM 90m)</layername>
+      <srs><spatialrefsys nativeFormat="Wkt"><authid>EPSG:32643</authid></spatialrefsys></srs>
+      <provider>gdal</provider>
+    </maplayer>
+    <maplayer type="raster" hasScaleBasedVisibilityFlag="0" autoRefreshTime="0" refreshOnNotifyEnabled="0">
+      <id>th_slope</id>
+      <datasource>./derived/Anantapur_Slope_degrees_UTM43N.tif</datasource>
+      <layername>Slope (degrees)</layername>
+      <srs><spatialrefsys nativeFormat="Wkt"><authid>EPSG:32643</authid></spatialrefsys></srs>
+      <provider>gdal</provider>
+    </maplayer>
+    <maplayer type="raster" hasScaleBasedVisibilityFlag="0" autoRefreshTime="0" refreshOnNotifyEnabled="0">
+      <id>th_aspect</id>
+      <datasource>./derived/Anantapur_Aspect_degrees_UTM43N.tif</datasource>
+      <layername>Aspect (degrees)</layername>
+      <srs><spatialrefsys nativeFormat="Wkt"><authid>EPSG:32643</authid></spatialrefsys></srs>
+      <provider>gdal</provider>
+    </maplayer>
+    <maplayer type="raster" hasScaleBasedVisibilityFlag="0" autoRefreshTime="0" refreshOnNotifyEnabled="0">
+      <id>th_twi</id>
+      <datasource>./derived/Anantapur_TWI_UTM43N.tif</datasource>
+      <layername>Topographic Wetness Index (TWI)</layername>
+      <srs><spatialrefsys nativeFormat="Wkt"><authid>EPSG:32643</authid></spatialrefsys></srs>
+      <provider>gdal</provider>
+    </maplayer>
+    <maplayer type="raster" hasScaleBasedVisibilityFlag="0" autoRefreshTime="0" refreshOnNotifyEnabled="0">
+      <id>th_curvature</id>
+      <datasource>./derived/Anantapur_ProfileCurvature_UTM43N.tif</datasource>
+      <layername>Profile Curvature</layername>
+      <srs><spatialrefsys nativeFormat="Wkt"><authid>EPSG:32643</authid></spatialrefsys></srs>
+      <provider>gdal</provider>
+    </maplayer>
+    <maplayer type="raster" hasScaleBasedVisibilityFlag="0" autoRefreshTime="0" refreshOnNotifyEnabled="0">
+      <id>th_drainage_density</id>
+      <datasource>./derived/Anantapur_DrainageDensity_UTM43N.tif</datasource>
+      <layername>Drainage Density (km/km2)</layername>
+      <srs><spatialrefsys nativeFormat="Wkt"><authid>EPSG:32643</authid></spatialrefsys></srs>
+      <provider>gdal</provider>
+    </maplayer>
+    <maplayer type="raster" hasScaleBasedVisibilityFlag="0" autoRefreshTime="0" refreshOnNotifyEnabled="0">
+      <id>th_dist_drainage</id>
+      <datasource>./derived/Anantapur_DistanceToDrainage_UTM43N.tif</datasource>
+      <layername>Distance to Drainage (m)</layername>
+      <srs><spatialrefsys nativeFormat="Wkt"><authid>EPSG:32643</authid></spatialrefsys></srs>
+      <provider>gdal</provider>
+    </maplayer>
+    <maplayer type="raster" hasScaleBasedVisibilityFlag="0" autoRefreshTime="0" refreshOnNotifyEnabled="0">
+      <id>th_dist_waterbody</id>
+      <datasource>./derived/Anantapur_DistanceToWaterbody_UTM43N.tif</datasource>
+      <layername>Distance to Waterbody (m)</layername>
+      <srs><spatialrefsys nativeFormat="Wkt"><authid>EPSG:32643</authid></spatialrefsys></srs>
+      <provider>gdal</provider>
+    </maplayer>
+    <maplayer type="vector" hasScaleBasedVisibilityFlag="0" autoRefreshTime="0" refreshOnNotifyEnabled="0" readOnly="1">
+      <id>th_waterbodies</id>
+      <datasource>./derived/Anantapur_Waterbodies_UTM43N_clipped.gpkg|layername=Anantapur_Waterbodies_UTM43N_clipped</datasource>
+      <layername>India-WRIS Waterbodies (clipped)</layername>
+      <srs><spatialrefsys nativeFormat="Wkt"><authid>EPSG:32643</authid></spatialrefsys></srs>
+      <provider encoding="UTF-8">ogr</provider>
+    </maplayer>
+  </projectlayers>
+</qgis>

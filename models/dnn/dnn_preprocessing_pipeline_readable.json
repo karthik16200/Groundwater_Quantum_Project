@@ -1,0 +1,77 @@
+{
+  "artifact": "dnn_preprocessing_pipeline.joblib",
+  "relative_path": "models/dnn/dnn_preprocessing_pipeline.joblib",
+  "type": "sklearn.pipeline.Pipeline",
+  "purpose": "Saved scikit-learn preprocessing/model pipeline.",
+  "pipeline": [
+    {
+      "name": "preprocessor",
+      "type": "sklearn.compose._column_transformer.ColumnTransformer",
+      "parameters": {
+        "n_jobs": null
+      },
+      "transformers": [
+        {
+          "name": "numeric",
+          "type": "sklearn.pipeline.Pipeline",
+          "columns": [
+            "elevation_m",
+            "slope_deg",
+            "profile_curvature",
+            "twi",
+            "drainage_density_km_per_km2",
+            "dist_to_drainage_m",
+            "dist_to_waterbody_m",
+            "aspect_sin",
+            "aspect_cos"
+          ],
+          "steps": [
+            {
+              "name": "imputer",
+              "type": "sklearn.impute._base.SimpleImputer",
+              "feature_names": [
+                "elevation_m",
+                "slope_deg",
+                "profile_curvature",
+                "twi",
+                "drainage_density_km_per_km2",
+                "dist_to_drainage_m",
+                "dist_to_waterbody_m",
+                "aspect_sin",
+                "aspect_cos"
+              ]
+            },
+            {
+              "name": "scaler",
+              "type": "sklearn.preprocessing._data.RobustScaler",
+              "input_feature_count": 9
+            }
+          ]
+        }
+      ],
+      "feature_names": [
+        "elevation_m",
+        "slope_deg",
+        "profile_curvature",
+        "twi",
+        "drainage_density_km_per_km2",
+        "dist_to_drainage_m",
+        "dist_to_waterbody_m",
+        "aspect_sin",
+        "aspect_cos"
+      ]
+    }
+  ],
+  "input_feature_count": 9,
+  "feature_names": [
+    "elevation_m",
+    "slope_deg",
+    "profile_curvature",
+    "twi",
+    "drainage_density_km_per_km2",
+    "dist_to_drainage_m",
+    "dist_to_waterbody_m",
+    "aspect_sin",
+    "aspect_cos"
+  ]
+}

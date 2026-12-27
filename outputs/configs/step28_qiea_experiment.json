@@ -1,0 +1,42 @@
+{
+  "step": 28,
+  "predeclared_seeds": [
+    2027,
+    31415,
+    27182
+  ],
+  "complete_analysis_seeds": [
+    2027,
+    31415
+  ],
+  "partial_seed": 27182,
+  "partial_folds_completed": [
+    0,
+    1
+  ],
+  "partial_seed_excluded_from_final_comparison": true,
+  "outer_folds": 5,
+  "inner_folds": 2,
+  "maximum_unique_configurations_per_search": 8,
+  "qiea_population": 4,
+  "qiea_generations": 2,
+  "epochs_per_cnn_fit": 8,
+  "fixed_configuration": {
+    "channels": "all 9 encoded channels",
+    "patch": 9,
+    "f1": 16,
+    "f2": 32,
+    "dense": 32,
+    "dropout": 0.3,
+    "learning_rate": 0.001,
+    "batch_size": 128
+  },
+  "search_space": "Existing Step 17 15-bit layer-mask/patch/filter/dense/dropout/learning-rate space",
+  "primary_objective": "Mean DRY average precision across two inner buffered spatial folds",
+  "ablation": "Existing QIEA with p_mutate=0; angle-rotation mechanism retained",
+  "outer_test_used_for_search": false,
+  "outer_split": "Step 17 five-fold 5 km spatial blocks with 2 km buffer",
+  "scaling": "Scaler refit on each inner-training subset, and on full outer-training set for outer refit",
+  "ci_method": "Two-way hierarchical bootstrap over the two complete optimizer seeds and five common spatial folds; exploratory",
+  "no_quantum_claims": "Classical QIEA; no quantum hardware, speedup or advantage claim"
+}

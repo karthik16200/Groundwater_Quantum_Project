@@ -1,0 +1,14 @@
+{
+  "extraPaths": [
+    ".",
+    "src",
+    "src/models",
+    "src/validation",
+    "src/visualization",
+    "src/features",
+    "src/optimization"
+  ],
+  "pythonVersion": "3.11",
+  "venvPath": ".",
+  "venv": ".venv"
+}

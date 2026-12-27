@@ -1,0 +1,4 @@
+"step","relative_path","exists_in_package","file_size_bytes","file_type","relationship","note"
+"Step 12","results/metrics/step12_audit_balanced_metrics_comparison.csv","true","764",".csv","Metrics","Saved numerical evidence; use the linked report for validation context."
+"Step 12","MODEL_AUDIT.md","true","4719",".md","Report or audit","Methods, results, or audit evidence for this step."
+"Step 12","STEP_1_TO_11_FINAL_AUDIT.md","true","4272",".md","Report or audit","Methods, results, or audit evidence for this step."

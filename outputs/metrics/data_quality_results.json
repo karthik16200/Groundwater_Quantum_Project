@@ -1,0 +1,94 @@
+{
+ "rows": 6277,
+ "missing_in_shared_features": 0,
+ "infinite_values": 0,
+ "nodata_-9999_values": 0,
+ "duplicate_sample_ids": 0,
+ "duplicate_coordinates[measured_depth_to_water_m]": 18,
+ "duplicate_coordinates[well_status_proxy]": 0,
+ "invalid_lat_lon": 0,
+ "points_outside_district_boundary": 0,
+ "rasters_checked": 12,
+ "rasters_failing_crs_res_extent_alignment": [],
+ "feature_ranges": {
+  "elevation_m": [
+   220.96002197265625,
+   907.3387451171876
+  ],
+  "slope_deg": [
+   0.0078687854111194,
+   27.84652137756348
+  ],
+  "aspect_deg": [
+   0.0,
+   359.96051025390625
+  ],
+  "profile_curvature": [
+   -0.0025206874124705,
+   0.0035922680981457
+  ],
+  "twi": [
+   6.140241146087647,
+   20.65930938720703
+  ],
+  "drainage_density_km_per_km2": [
+   0.0,
+   3.4188034534454346
+  ],
+  "dist_to_drainage_m": [
+   0.0,
+   2167.487060546875
+  ],
+  "dist_to_waterbody_m": [
+   0.0,
+   7895.41650390625
+  ]
+ },
+ "well_density_present_for_well_status_rows": false,
+ "target_col_in_features": false,
+ "single_feature_auc_dry_vs_perennial": {
+  "elevation_m": 0.389,
+  "slope_deg": 0.577,
+  "aspect_deg": 0.446,
+  "profile_curvature": 0.44,
+  "twi": 0.484,
+  "drainage_density_km_per_km2": 0.528,
+  "dist_to_drainage_m": 0.448,
+  "dist_to_waterbody_m": 0.916
+ },
+ "cv_min_test_to_train_distance_m": 2000.1763725224655,
+ "cv_blocks_shared_between_train_and_test": 0,
+ "cv_test_dry_per_fold": [
+  4,
+  4,
+  8,
+  5,
+  4
+ ],
+ "cv_train_dry_per_fold": [
+  18,
+  18,
+  13,
+  20,
+  18
+ ],
+ "dry_spatial_segregation": {
+  "dry_wells": 25,
+  "mean_share_of_5NN_that_are_DRY_for_DRY_wells": 0.8,
+  "dry_wells_with_>=3_of_5_NN_dry": 21,
+  "dry_wells_with_all_5NN_dry": 15,
+  "dry_cluster_bbox_km": [
+   19.3,
+   8.8
+  ],
+  "wells_in_bbox": 25,
+  "perennial_in_bbox": 0,
+  "wells_within_5km_of_any_DRY": 74,
+  "perennial_within_5km_of_any_DRY": 49,
+  "median_dist_to_nearest_other_DRY_m": 543.566743807528,
+  "median_dist_to_nearest_other_well_all_m": 286.1912098798727,
+  "area_bbox_share_of_district_extent_pct": 0.53
+ },
+ "cgwb_latest_reading_before_2015": 141,
+ "cgwb_share_variance_within_station_time": 0.2813785500193712
+}

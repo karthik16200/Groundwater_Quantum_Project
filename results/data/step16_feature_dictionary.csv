@@ -1,0 +1,17 @@
+feature,status,source,units,type,relevance,leakage_assessment
+elevation_m,INCLUDED,SRTM 90 m DEM (Step 2),m a.s.l.,continuous,"Controls regional flow direction, recharge vs discharge position, and runoff/infiltration balance",None (independent of wells)
+slope_deg,INCLUDED,Derived from DEM (Step 5),degrees,continuous,"Steep slopes shed runoff, gentle slopes favour infiltration",None
+aspect_deg,INCLUDED (reference only; models use sin/cos),Derived from DEM (Step 5),degrees 0-360 (circular),"continuous, circular",Slope orientation; weak direct hydrogeologic role (insolation/evaporation),None; circular so raw degrees must not be fed as linear
+aspect_sin / aspect_cos,INCLUDED,Derived from aspect_deg,unitless -1..1,continuous,Linear-safe encoding of circular aspect,"None. Note: aspect_cos single-feature AUC 0.70 vs well status on only 25 dry wells - likely regional/spatial confounding, flagged"
+profile_curvature,INCLUDED,Derived from DEM (Step 5),1/m (DEM-derived curvature),continuous,Convex/concave terrain affects flow acceleration and water convergence,None. Values tiny and heavy-tailed at 90 m; scale before DNN
+twi,INCLUDED,Derived from DEM (Step 5),unitless (ln(a/tanB)),continuous,Topographic tendency to accumulate water,"None. Strongly negatively correlated with slope by construction (rho -0.60 well, -0.79 depth)"
+drainage_density_km_per_km2,INCLUDED,"DEM-derived drainage network (Step 5) - a DEM-based PROXY, not a surveyed stream layer",km/km2,continuous,Dense drainage generally = lower infiltration/permeability,None to wells. Depends on stream-threshold choice
+dist_to_drainage_m,INCLUDED,DEM-derived drainage network (Step 5),m,continuous,Proximity to streams = recharge/discharge zone,None to wells
+dist_to_waterbody_m,INCLUDED,India-WRIS waterbody polygons (Step 2),m,continuous,Tanks/ponds are artificial recharge sources in Anantapur,"Not derived from wells (Step 12 audit). BUT strongest single feature for PERENNIAL/DRY (AUC 0.916 inverted, all 25 dry wells >=270 m away) - physically plausible, statistically fragile with n=25; treat as high-influence, not proof"
+well_density_per_km2,INCLUDED for measured-depth rows ONLY; deliberately NaN for well-status rows,Kernel/count density from Survey-of-India well points (Step 5),wells/km2,continuous,Proxy for groundwater exploitation/abundance,"HIGH for well-status target (target points are inside the density layer) -> excluded there. Depth rows are independent CGWB stations, but density may still correlate with the same wells - lower risk, noted"
+rainfall,NOT INCLUDED - layer not obtained,IMD (blocked from sandbox),mm/yr,continuous,Primary recharge driver,n/a
+soil,NOT INCLUDED - layer not obtained,NBSS&LUP/SoilGrids (blocked),class,categorical,Infiltration/permeability,n/a
+geology_lithology,NOT INCLUDED - layer not obtained,GSI Bhukosh (blocked),class,categorical,Aquifer type/porosity - likely the dominant missing control in hard-rock Anantapur,n/a
+lulc,NOT INCLUDED - layer not obtained,Bhuvan/ESA WorldCover (blocked),class,categorical,Recharge/evapotranspiration,n/a
+ndvi,NOT INCLUDED - layer not obtained,Sentinel-2/Landsat (blocked),unitless -1..1,continuous,Vegetation/moisture proxy,n/a
+lineament_density / dist_to_lineaments,NOT INCLUDED - layer not obtained,GSI/NGDR lineaments (lead only: aikosh.indiaai.gov.in),km/km2 ; m,continuous,Fracture-controlled recharge and flow in hard rock,n/a

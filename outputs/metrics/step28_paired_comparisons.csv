@@ -1,0 +1,21 @@
+metric,comparison,mean_paired_difference,sd_across_10_seed_fold_pairs,hierarchical_bootstrap_95ci_low,hierarchical_bootstrap_95ci_high,n_seed_fold_pairs,interpretation
+pr_auc_dry,qiea minus random_search,0.025259159960530166,0.2601065041367738,-0.2127559813941496,0.2873187876852489,10,exploratory; resamples two optimizer seeds and five shared spatial folds
+pr_auc_dry,qiea minus qiea_no_mutation,0.0,0.0,0.0,0.0,10,exploratory; resamples two optimizer seeds and five shared spatial folds
+pr_auc_dry,qiea minus fixed_cnn,-0.1257779279732923,0.17285065392981674,-0.26202311596020195,-0.01113051262498699,10,exploratory; resamples two optimizer seeds and five shared spatial folds
+pr_auc_dry,random_search minus fixed_cnn,-0.15103708793382248,0.32638812993958966,-0.49339964909907374,0.07490171745351668,10,exploratory; resamples two optimizer seeds and five shared spatial folds
+roc_auc,qiea minus random_search,0.007740444961482395,0.19707313939008408,-0.18588372422850225,0.1723730153299562,10,exploratory; resamples two optimizer seeds and five shared spatial folds
+roc_auc,qiea minus qiea_no_mutation,0.0,0.0,0.0,0.0,10,exploratory; resamples two optimizer seeds and five shared spatial folds
+roc_auc,qiea minus fixed_cnn,-0.04989193304058578,0.12515622000337703,-0.1905562695340141,0.021312648251064714,10,exploratory; resamples two optimizer seeds and five shared spatial folds
+roc_auc,random_search minus fixed_cnn,-0.05763237800206818,0.12269271159360802,-0.17527415923410525,0.014539453945394687,10,exploratory; resamples two optimizer seeds and five shared spatial folds
+balanced_accuracy,qiea minus random_search,-0.0239568134289179,0.23378034653808466,-0.22520469755073855,0.17795454545454542,10,exploratory; resamples two optimizer seeds and five shared spatial folds
+balanced_accuracy,qiea minus qiea_no_mutation,0.0,0.0,0.0,0.0,10,exploratory; resamples two optimizer seeds and five shared spatial folds
+balanced_accuracy,qiea minus fixed_cnn,-0.045629787967517724,0.20294549910247137,-0.22901637205791409,0.11041322314049587,10,exploratory; resamples two optimizer seeds and five shared spatial folds
+balanced_accuracy,random_search minus fixed_cnn,-0.021672974538599822,0.20819378461981375,-0.19014599525596595,0.11454627280909913,10,exploratory; resamples two optimizer seeds and five shared spatial folds
+macro_f1,qiea minus random_search,-0.018273111715562385,0.10775710056351225,-0.13196705857997654,0.07467808597954337,10,exploratory; resamples two optimizer seeds and five shared spatial folds
+macro_f1,qiea minus qiea_no_mutation,0.0,0.0,0.0,0.0,10,exploratory; resamples two optimizer seeds and five shared spatial folds
+macro_f1,qiea minus fixed_cnn,-0.035841051290441565,0.07291506367577444,-0.11245184352821111,0.01824758568442304,10,exploratory; resamples two optimizer seeds and five shared spatial folds
+macro_f1,random_search minus fixed_cnn,-0.017567939574879184,0.05705965210110803,-0.07447026854715533,0.03143269456785858,10,exploratory; resamples two optimizer seeds and five shared spatial folds
+dry_recall,qiea minus random_search,-0.04750000000000001,0.4726476841510316,-0.47524999999999973,0.35,10,exploratory; resamples two optimizer seeds and five shared spatial folds
+dry_recall,qiea minus qiea_no_mutation,0.0,0.0,0.0,0.0,10,exploratory; resamples two optimizer seeds and five shared spatial folds
+dry_recall,qiea minus fixed_cnn,-0.08250000000000002,0.41900178997231025,-0.4625,0.23999999999999994,10,exploratory; resamples two optimizer seeds and five shared spatial folds
+dry_recall,random_search minus fixed_cnn,-0.035,0.4215052391924289,-0.375,0.24,10,exploratory; resamples two optimizer seeds and five shared spatial folds

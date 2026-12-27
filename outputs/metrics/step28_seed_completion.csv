@@ -1,0 +1,4 @@
+seed,folds_completed,fold_ids,status
+2027,5,0;1;2;3;4,complete; included
+31415,5,0;1;2;3;4,complete; included
+27182,2,0;1,partial; excluded from final comparison

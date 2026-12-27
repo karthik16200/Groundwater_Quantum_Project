@@ -1,0 +1,43 @@
+{
+  "model_name": "functional_2",
+  "model_type": "Keras Functional",
+  "source_model": "dnn_potential_best_model.keras",
+  "weights_included": false,
+  "input": {
+    "name": "features",
+    "shape": [null, 9],
+    "dtype": "float32"
+  },
+  "layers": [
+    {
+      "name": "hidden_1",
+      "type": "Dense",
+      "units": 8,
+      "activation": "relu",
+      "input_shape": [9],
+      "use_bias": true
+    },
+    {
+      "name": "dropout_1",
+      "type": "Dropout",
+      "rate": 0.2
+    },
+    {
+      "name": "output",
+      "type": "Dense",
+      "units": 1,
+      "activation": "sigmoid",
+      "use_bias": true
+    }
+  ],
+  "compile": {
+    "optimizer": {
+      "name": "Adam",
+      "learning_rate": 0.001,
+      "beta_1": 0.9,
+      "beta_2": 0.999
+    },
+    "loss": "binary_crossentropy",
+    "metrics": ["AUC", "accuracy"]
+  }
+}

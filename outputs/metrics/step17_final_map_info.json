@@ -1,0 +1,68 @@
+{
+ "selected_model": "dnn",
+ "rule": "highest pooled OOF PR-AUC among rf/dnn/cnn/qi_cnn",
+ "pooled_oof_pr_auc": {
+  "rf": 0.0928848908093231,
+  "dnn": 0.1122121652554574,
+  "cnn": 0.1058982573047286,
+  "qi_cnn": 0.0762153481807141
+ },
+ "qi_final_config": {
+  "layers": [
+   "elevation_m",
+   "slope_deg",
+   "aspect_deg",
+   "profile_curvature",
+   "twi",
+   "dist_to_drainage_m",
+   "dist_to_waterbody_m"
+  ],
+  "channels": [
+   0,
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   8
+  ],
+  "patch": 11,
+  "f1": 8,
+  "f2": 32,
+  "dense": 16,
+  "dropout": 0.2,
+  "lr": 0.003
+ },
+ "qi_final_inner_pr_auc": 0.11372103064356709,
+ "class_break_values": [
+  0.9901917934417724,
+  0.9994946122169495,
+  0.9999662637710571,
+  0.9999991655349731
+ ],
+ "n_valid_pixels": 2347844,
+ "class_pixel_share": {
+  "1": 0.20000008518453527,
+  "2": 0.19999625188044862,
+  "3": 0.199909789577161,
+  "4": 0.19767199183591413,
+  "5": 0.202421881521941
+ },
+ "note_on_uncertainty": "FIXED (Step 18 audit): uncertainty is now a genuine 3-seed DNN ensemble SD (seeds 42/43/44; seed 42 = the already-saved final model, seeds 43/44 reproduced deterministically with identical data/split/training code). Previously this file was all-zero because only 1 of the intended 3 seeds had been persisted to disk when the original run was interrupted.",
+ "in_sample_mean_potential_dry": 0.15284842252731323,
+ "in_sample_mean_potential_perennial": 0.9743343591690063,
+ "in_sample_class_of_dry_wells": {
+  "1": 25,
+  "2": 0,
+  "3": 0,
+  "4": 0,
+  "5": 0
+ },
+ "uncertainty_sd_range": [
+  2.706583871955881e-12,
+  0.46168917417526245
+ ],
+ "uncertainty_sd_mean": 0.024519413709640503,
+ "point_map_unchanged_check_max_abs_diff": 0.6529263854026794
+}

@@ -1,0 +1,5 @@
+month,season,n_readings,n_stations,mean_m_bgl,median_m_bgl,sd_m,q25_m_bgl,q75_m_bgl
+1,January_winter,1529,197,9.2993067,7.56,7.5966008,4.32,12.06
+5,May_pre_monsoon,1424,190,11.182563,9.52,7.94373,6.14,13.77
+8,August_monsoon,1351,189,9.6904071,8.22,7.1582865,5.03,12.42
+11,November_post_monsoon,1451,192,7.8591247,6.66,6.6131784,3.37,10.43

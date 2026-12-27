@@ -1,0 +1,2 @@
+model,split,n_samples,n_dry,n_perennial,accuracy,dry_precision,dry_recall,dry_f1,roc_auc,cm_dry_as_dry,cm_dry_as_perennial,cm_perennial_as_dry,cm_perennial_as_perennial
+RandomForest_baseline,validation,779,4,775,0.993581514762516,0.0,0.0,0.0,0.8519354838709677,0,4,1,774

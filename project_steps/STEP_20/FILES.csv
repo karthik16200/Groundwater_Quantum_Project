@@ -1,0 +1,5 @@
+"step","relative_path","exists_in_package","file_size_bytes","file_type","relationship","note"
+"Step 20","outputs/figures/step20_confusion_matrices_all_models.png","true","72753",".png","Figure","Saved figure for the step report."
+"Step 20","outputs/metrics/step20_final_model_evaluation.json","true","7913",".json","Metrics","Saved numerical evidence; use the linked report for validation context."
+"Step 20","STEP20_FINAL_MODEL_EVALUATION.md","true","11393",".md","Report or audit","Methods, results, or audit evidence for this step."
+"Step 20","outputs/metrics/step17_model_comparison.csv","true","2314",".csv","Metrics","Saved numerical evidence; use the linked report for validation context."

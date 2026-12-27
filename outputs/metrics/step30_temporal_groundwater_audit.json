@@ -1,0 +1,295 @@
+{
+  "source_path": "data\\groundwater\\Anantapur_CGWB_WaterLevel_long.csv",
+  "source_sha256": "f4e8f16f159481af7550ed6d6c8f71358ac97bee3f83b1936cfdac0f8dae379e",
+  "provenance": "CGWB data re-published by craigdsouza/cgwb; its provenance record reports original CGWB email supply and credits Tejasvi Hora. Original email or agency portal package not independently inspected.",
+  "depth_unit": "m below ground level (m bgl), per source provenance; larger positive numbers mean deeper water table",
+  "time_precision": "source provides month/year quarter labels, not exact measurement dates",
+  "n_readings": 5755,
+  "n_stations": 201,
+  "date_start": "1996-05",
+  "date_end": "2017-01",
+  "quarter_month_counts": {
+    "1": 1529,
+    "5": 1424,
+    "8": 1351,
+    "11": 1451
+  },
+  "missing_source_fields": {
+    "STATE": 0,
+    "DISTRICT": 0,
+    "LAT": 0,
+    "LON": 0,
+    "SITE_TYPE": 0,
+    "WLCODE": 0,
+    "quarter": 0,
+    "depth_to_water_m": 0,
+    "date": 0,
+    "year": 0,
+    "month": 0,
+    "season": 0,
+    "coordinate_group": 0
+  },
+  "duplicate_full_rows": 0,
+  "duplicate_station_month_rows": 0,
+  "stations_with_coordinate_changes": 0,
+  "duplicate_coordinate_groups": 9,
+  "duplicate_coordinate_station_records": 18,
+  "site_type_station_counts": {
+    "Bore Well": 122,
+    "Dug Well": 79
+  },
+  "stations_inside_boundary": 201,
+  "boundary_total_stations": 201,
+  "negative_depth_records": [
+    {
+      "WLCODE": "W04599",
+      "quarter": "Aug 2004",
+      "depth_to_water_m": -0.7
+    }
+  ],
+  "observations_per_station_min_median_max": [
+    1,
+    17.0,
+    81
+  ],
+  "distinct_years_per_station_min_median_max": [
+    1,
+    6.0,
+    21
+  ],
+  "stations_with_one_reading": 7,
+  "station_month_coverage": {
+    "January_winter": {
+      "stations": 197,
+      "median_years_per_station": 5.0,
+      "stations_with_at_least_8_years": 59
+    },
+    "May_pre_monsoon": {
+      "stations": 190,
+      "median_years_per_station": 4.0,
+      "stations_with_at_least_8_years": 58
+    },
+    "August_monsoon": {
+      "stations": 189,
+      "median_years_per_station": 4.0,
+      "stations_with_at_least_8_years": 58
+    },
+    "November_post_monsoon": {
+      "stations": 192,
+      "median_years_per_station": 4.0,
+      "stations_with_at_least_8_years": 58
+    }
+  },
+  "annual_station_coverage_min_median_max": {
+    "January_winter": [
+      19,
+      68.0,
+      123
+    ],
+    "May_pre_monsoon": [
+      33,
+      63.0,
+      119
+    ],
+    "August_monsoon": [
+      34,
+      64.0,
+      120
+    ],
+    "November_post_monsoon": [
+      34,
+      65.0,
+      119
+    ]
+  },
+  "station_ids_observed_in_every_included_regional_trend_year": {
+    "January_winter": 18,
+    "May_pre_monsoon": 13,
+    "August_monsoon": 18,
+    "November_post_monsoon": 19
+  },
+  "stored_station_summary_ids_match": true,
+  "stored_latest_depth_matches": 201,
+  "rainfall_match": {
+    "observation_rows": 5755,
+    "stations": 201,
+    "date_specific_rainfall_station_year_month_records": 0,
+    "time_match_status": "not possible: available rainfall is one 1998-2016 annual-mean climatology raster",
+    "accepted_rainfall_feature": false,
+    "causal_analysis_performed": false,
+    "climatology_feature_column": "mean_annual_precipitation_1998_2016_mm_per_year",
+    "climatology_spatially_matched_stations": 199,
+    "climatology_spatial_match_denominator": 201,
+    "draft_rows_missing_rainfall_total": 423,
+    "draft_feature_table_rows": 6277,
+    "local_monthly_or_annual_rainfall_files": 0,
+    "raster_crs": "EPSG:32643",
+    "raster_resolution_m": [
+      90.0,
+      90.0
+    ],
+    "raster_nodata": -9999.0,
+    "raster_spatially_matched_stations": 199,
+    "raster_station_sample_min_mm_per_year": 423.9176940917969,
+    "raster_station_sample_max_mm_per_year": 749.2267456054688
+  },
+  "seasonal_tests": {
+    "paired_comparisons": [
+      {
+        "comparison": "May_minus_November",
+        "earlier_month": 5,
+        "later_month": 11,
+        "n_station_year_pairs": 1205,
+        "n_stations": 172,
+        "n_coordinate_groups": 167,
+        "mean_station_year_difference_m": 3.2467883817427388,
+        "median_station_year_difference_m": 2.210000000000001,
+        "mean_station_mean_difference_m": 3.9558095774362174,
+        "median_coordinate_group_difference_m": 3.1975,
+        "coordinate_cluster_bootstrap_median_ci_low_m": 2.838,
+        "coordinate_cluster_bootstrap_median_ci_high_m": 3.5925000000000002,
+        "wilcoxon_location_group_statistic": 18.0,
+        "wilcoxon_location_group_p_value": 5.141200592643693e-29,
+        "positive_fraction_location_groups": 0.9700598802395209,
+        "wilcoxon_fdr_q_value_three_comparisons": 1.542360177793108e-28
+      },
+      {
+        "comparison": "August_minus_November",
+        "earlier_month": 8,
+        "later_month": 11,
+        "n_station_year_pairs": 1140,
+        "n_stations": 173,
+        "n_coordinate_groups": 169,
+        "mean_station_year_difference_m": 1.8143333333333334,
+        "median_station_year_difference_m": 1.0750000000000002,
+        "mean_station_mean_difference_m": 1.7575797022738113,
+        "median_coordinate_group_difference_m": 1.545,
+        "coordinate_cluster_bootstrap_median_ci_low_m": 1.3128571428571425,
+        "coordinate_cluster_bootstrap_median_ci_high_m": 1.7050000000000003,
+        "wilcoxon_location_group_statistic": 362.0,
+        "wilcoxon_location_group_p_value": 2.1671924137386525e-26,
+        "positive_fraction_location_groups": 0.9112426035502958,
+        "wilcoxon_fdr_q_value_three_comparisons": 3.2507886206079785e-26
+      },
+      {
+        "comparison": "January_minus_May",
+        "earlier_month": 1,
+        "later_month": 5,
+        "n_station_year_pairs": 1138,
+        "n_stations": 170,
+        "n_coordinate_groups": 165,
+        "mean_station_year_difference_m": -1.6015202108963094,
+        "median_station_year_difference_m": -1.4249999999999998,
+        "mean_station_mean_difference_m": -0.8702400120405608,
+        "median_coordinate_group_difference_m": -1.384736842105263,
+        "coordinate_cluster_bootstrap_median_ci_low_m": -1.6421428571428573,
+        "coordinate_cluster_bootstrap_median_ci_high_m": -0.9266666666666664,
+        "wilcoxon_location_group_statistic": 3836.0,
+        "wilcoxon_location_group_p_value": 9.59335895750291e-07,
+        "positive_fraction_location_groups": 0.3151515151515151,
+        "wilcoxon_fdr_q_value_three_comparisons": 9.59335895750291e-07
+      }
+    ],
+    "friedman": {
+      "n_complete_station_years": 999,
+      "n_stations": 162,
+      "n_coordinate_groups": 158,
+      "friedman_statistic": 189.22447685478727,
+      "p_value": 8.977033681026533e-41
+    }
+  },
+  "forecasting_feasibility": {
+    "status": "design_only_not_run",
+    "target": "CGWB quarterly depth-to-water observation (m bgl), separate from PERENNIAL/DRY classification",
+    "grouping_unit": "six-decimal coordinate group; station IDs at identical coordinates stay together",
+    "cohort_periods": [
+      {
+        "name": "training",
+        "start_year": 1996,
+        "end_year": 2008,
+        "minimum_observations_per_location": 4,
+        "quota": 100,
+        "eligible_coordinate_groups": 166
+      },
+      {
+        "name": "validation",
+        "start_year": 2009,
+        "end_year": 2012,
+        "minimum_observations_per_location": 2,
+        "quota": 30,
+        "eligible_coordinate_groups": 117
+      },
+      {
+        "name": "test",
+        "start_year": 2013,
+        "end_year": 2016,
+        "minimum_observations_per_location": 2,
+        "quota": 40,
+        "eligible_coordinate_groups": 62
+      }
+    ],
+    "proposed_disjoint_location_quotas": {
+      "training": 100,
+      "validation": 30,
+      "test": 40
+    },
+    "max_flow_feasible_allocations": {
+      "training": 100,
+      "validation": 30,
+      "test": 40
+    },
+    "max_flow_total": 170,
+    "quota_feasible": true,
+    "partition_selection_rule": "Freeze a deterministic location-group assignment using observation availability and geographic coverage only, before fitting; do not inspect depth outcomes or scores.",
+    "validation_protocol": "Fit/tune using training groups and observations from 1996-2008; evaluate validation groups only on 2009-2012; freeze model choices; refit on training+validation groups using records no later than 2012; evaluate once on disjoint test groups using 2013-2016 observations.",
+    "comparators": [
+      "training-set global mean",
+      "training-set survey-month climatology",
+      "training-only linear year plus survey-month baseline",
+      "Step 26 Ridge with terrain/hydrology and calendar terms",
+      "Step 26 Random Forest with the same inputs"
+    ],
+    "metrics": [
+      "MAE",
+      "RMSE",
+      "R2 where defined"
+    ],
+    "uncertainty": "paired differences with coordinate-group bootstrap; also report per-period and per-survey-month results",
+    "predictors": "Only the existing nine verified static Step 26 station features plus survey month/calendar year. No time-matched rainfall, pumping, or changing aquifer covariates are presently available.",
+    "limitations": "Exploratory only: about 40 independent test coordinate groups, sparse records, no date-specific rainfall, and temporal extrapolation of static-feature models. This is groundwater-depth prediction, not a groundwater-potential map validation."
+  },
+  "missingness_note": "Long-format source stores observed readings only. An absent station-month-year cannot be distinguished as missed survey versus station not yet/no longer monitored.",
+  "no_imputation_or_source_measurement_changes": true,
+  "trend_method": {
+    "period": [
+      1996,
+      2016
+    ],
+    "minimum_years": 8,
+    "MK": "Kendall tau-b / Mann-Kendall equivalent, asymptotic two-sided p; station-trend BH q within month and regional-trend BH q across the four survey months",
+    "Sen": "Theil-Sen slope and nominal 95% slope interval using calendar-year spacing",
+    "dependence": "Lag-1 diagnostic uses pairs from adjacent calendar years; dependence and underpowered checks are flagged."
+  },
+  "moran_method": "Global Moran I on unique coordinate-group means, symmetric union 8-nearest-neighbour binary graph, 1,999 two-sided permutation pseudo-p.",
+  "forecasting_decision": "No forecast was fitted in Step 30. A small station-location-disjoint chronological pilot is feasible by group availability and is specified separately; it is exploratory only and has no Step 30 performance result.",
+  "interpretation_limits": [
+    "No exact day is available.",
+    "Annual regional medians have changing station coverage.",
+    "Trend tests may be affected by serial and spatial dependence.",
+    "The rainfall climatology is not contemporaneous and cannot establish a rainfall effect.",
+    "Depth regression is distinct from the PERENNIAL/DRY well-status proxy.",
+    "No independent map validation or causal claim is made."
+  ],
+  "analysis_runtime": {
+    "python": "3.11.9",
+    "pandas": "3.0.6",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "geopandas": "1.2.0",
+    "rasterio": "1.4.4",
+    "matplotlib": "3.11.2",
+    "random_seed": 30,
+    "bootstrap_replicates": 4000,
+    "moran_permutations": 1999
+  }
+}

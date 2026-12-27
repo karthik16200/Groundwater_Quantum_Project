@@ -1,0 +1,6 @@
+task,model,target,repeat,n_stations,r2,mae_m,rmse_m,skill_vs_train_mean
+depth_regression,HistGradientBoostingRegressor,T_C_postmonsoon_Nov_mean_1998_2016,0,160,-0.06564347618637667,4.798681490194783,7.300939844241249,-0.06198290289843489
+depth_regression,HistGradientBoostingRegressor,T_C_postmonsoon_Nov_mean_1998_2016,1,160,-0.033508804753725085,4.798450202884659,7.190016636256469,-0.024898823827043115
+depth_regression,HistGradientBoostingRegressor,T_C_postmonsoon_Nov_mean_1998_2016,2,160,-0.10581947160079785,4.819590107078186,7.437293512744276,-0.05166856598809044
+depth_regression,HistGradientBoostingRegressor,T_C_postmonsoon_Nov_mean_1998_2016,3,160,-0.06807512171911445,4.560036071745796,7.309264946431773,-0.05982964689589654
+depth_regression,HistGradientBoostingRegressor,T_C_postmonsoon_Nov_mean_1998_2016,4,160,-0.020998089058229308,4.6867095132190055,7.14636624171472,-0.010480308479315026

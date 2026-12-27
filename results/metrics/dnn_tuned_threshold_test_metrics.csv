@@ -1,0 +1,2 @@
+threshold,split,selection_method,precision_class0_dry,recall_class0_dry,f1_class0_dry,balanced_accuracy,macro_f1,confusion_matrix_tn_fp_fn_tp
+0.2,test,max validation macro-F1,0.0,0.0,0.0,0.4988801791713326,0.4983221476510067,"[0, 4, 2, 891]"

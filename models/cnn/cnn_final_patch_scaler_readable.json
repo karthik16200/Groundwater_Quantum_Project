@@ -1,0 +1,62 @@
+{
+  "artifact": "cnn_final_patch_scaler.joblib",
+  "relative_path": "models/cnn/cnn_final_patch_scaler.joblib",
+  "type": "step17_common.PatchScaler",
+  "purpose": "Robust feature scaler fitted using medians and interquartile ranges.",
+  "transform": {
+    "formula": "(value - median) / IQR",
+    "clip_range": [
+      -10,
+      10
+    ],
+    "non_finite_values": 0,
+    "output_dtype": "float32"
+  },
+  "fitted_statistics": [
+    {
+      "feature": "elevation_m",
+      "median": 556.8116455078125,
+      "iqr": 216.21444702148438
+    },
+    {
+      "feature": "slope_deg",
+      "median": 1.0675350427627563,
+      "iqr": 0.9821870923042297
+    },
+    {
+      "feature": "profile_curvature",
+      "median": -2.3822984076105058e-05,
+      "iqr": 0.0001450483687222004
+    },
+    {
+      "feature": "twi",
+      "median": 9.713911056518555,
+      "iqr": 1.7278985977172852
+    },
+    {
+      "feature": "drainage_density_km_per_km2",
+      "median": 0.7957559823989868,
+      "iqr": 0.5010315775871277
+    },
+    {
+      "feature": "dist_to_drainage_m",
+      "median": 254.55844116210938,
+      "iqr": 360.0
+    },
+    {
+      "feature": "dist_to_waterbody_m",
+      "median": 849.0582885742188,
+      "iqr": 1015.0938720703125
+    },
+    {
+      "feature": "aspect_sin",
+      "median": 0.08764264732599258,
+      "iqr": 1.4149367213249207
+    },
+    {
+      "feature": "aspect_cos",
+      "median": 0.1493765413761139,
+      "iqr": 1.3768741488456726
+    }
+  ]
+}

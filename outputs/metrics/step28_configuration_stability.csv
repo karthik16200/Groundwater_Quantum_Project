@@ -1,0 +1,4 @@
+method,selected_configurations,unique_exact_configs,modal_exact_config_count,modal_exact_config_fraction,mean_pairwise_layer_jaccard
+qiea,10,10,1,0.1,0.4320634920634921
+qiea_no_mutation,10,10,1,0.1,0.4320634920634921
+random_search,10,10,1,0.1,0.44431216931216927

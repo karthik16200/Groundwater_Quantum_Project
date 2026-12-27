@@ -1,0 +1,89 @@
+# =====================================================================
+# MASTER CONFIGURATION FILE
+# Groundwater_Quantum_Project
+# Quantum-Inspired Deep Learning Models for Mapping of Groundwater
+# Potential - Anantapur District, Andhra Pradesh, India
+# =====================================================================
+# Every script in src/ must read paths and settings FROM THIS FILE
+# (via src/config/config_loader.py). Never hard-code a path elsewhere.
+
+project:
+  name: "Groundwater_Quantum_Project"
+  full_title: "Quantum-Inspired Deep Learning Models for Mapping of Groundwater Potential"
+  created: "2026-09-23"
+  random_seed: 42
+
+study_area:
+  name: "Anantapur District"
+  state: "Andhra Pradesh"
+  country: "India"
+  # Approximate bounding box (WGS84, degrees) - to be confirmed/refined
+  # against an authoritative district boundary shapefile in Step 2.
+  approx_bbox:
+    min_lon: 76.90
+    max_lon: 78.65
+    min_lat: 13.65
+    max_lat: 15.25
+
+crs:
+  geographic: "EPSG:4326"    # WGS84 - for storage / interchange
+  projected: "EPSG:32643"    # UTM Zone 43N - CORRECTED in Step 4: the district
+                              # (76.76-78.47E) actually straddles zones 43N/44N,
+                              # with 83.75% of its area (incl. the centroid) in
+                              # zone 43N. Empirical distance-distortion check
+                              # (reports/gis_standardization_report.md) showed
+                              # UTM43N's max error (0.11%) is lower than UTM44N's
+                              # (0.19%) across the district's full extent. The
+                              # original Step 1 choice of EPSG:32644 was made
+                              # without this check and is superseded.
+
+paths:
+  # All paths are relative to project_root; config_loader.py resolves
+  # them to absolute paths at runtime.
+  project_root: "."
+  data:
+    raw: "data/raw"
+    external: "data/external"
+    processed: "data/processed"
+    groundwater: "data/groundwater"
+    synthetic_test: "data/synthetic_test"   # NEVER used for real results
+  gis:
+    boundaries: "gis/boundaries"
+    rasters: "gis/rasters"
+    vectors: "gis/vectors"
+    derived: "gis/derived"
+    outputs: "gis/outputs"
+  models:
+    random_forest: "models/random_forest"
+    dnn: "models/dnn"
+    cnn: "models/cnn"
+    quantum_inspired: "models/quantum_inspired"
+  results:
+    data: "results/data"
+    metrics: "results/metrics"
+    predictions: "results/predictions"
+    validation: "results/validation"
+    optimization: "results/optimization"
+    maps: "results/maps"
+    statistics: "results/statistics"
+  figures:
+    gis: "figures/gis"
+    models: "figures/models"
+    validation: "figures/validation"
+    maps: "figures/maps"
+    optimization: "figures/optimization"
+  reports: "reports"
+  presentation: "presentation"
+  logs: "logs"
+  notebooks: "notebooks"
+
+training:
+  test_size: 0.2
+  validation_size: 0.1
+  cross_validation_folds: 5
+  random_seed: 42
+
+output:
+  raster_resolution_m: 30       # default working resolution, subject to revision in Step 2
+  figure_dpi: 300
+  map_format: "png"

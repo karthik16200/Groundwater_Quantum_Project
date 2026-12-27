@@ -1,0 +1,7 @@
+"step","relative_path","exists_in_package","file_size_bytes","file_type","relationship","note"
+"Step 24","STEP24_ACCEPTANCE_CRITERIA.md","true","5932",".md","Report or audit","Methods, results, or audit evidence for this step."
+"Step 24","STEP24_EXPERIMENT_PLAN.csv","true","11405",".csv","Configuration, inventory, or other evidence","Canonical project record linked to this step."
+"Step 24","STEP24_REVIEW3_GAP_ANALYSIS.md","true","11383",".md","Report or audit","Methods, results, or audit evidence for this step."
+"Step 24","PROJECT_STATUS.md","true","22220",".md","Report or audit","Methods, results, or audit evidence for this step."
+"Step 24","MISSING_DATA.md","true","14729",".md","Report or audit","Methods, results, or audit evidence for this step."
+"Step 24","data/DATA_INVENTORY.csv","true","23152",".csv","Dataset or provenance","Canonical data/provenance path; retained in place."

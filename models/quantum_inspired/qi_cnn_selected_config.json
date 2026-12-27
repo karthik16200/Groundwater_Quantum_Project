@@ -1,0 +1,99 @@
+{
+ "config": {
+  "layers": [
+   "elevation_m",
+   "slope_deg",
+   "aspect_deg",
+   "profile_curvature",
+   "twi",
+   "dist_to_drainage_m",
+   "dist_to_waterbody_m"
+  ],
+  "channels": [
+   0,
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   8
+  ],
+  "patch": 11,
+  "f1": 8,
+  "f2": 32,
+  "dense": 16,
+  "dropout": 0.2,
+  "lr": 0.003
+ },
+ "bits": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  0,
+  1,
+  1,
+  1,
+  1,
+  0,
+  1,
+  0,
+  0,
+  1
+ ],
+ "inner_pr_auc": 0.11372103064356709,
+ "n_evals": 41,
+ "history": [
+  {
+   "generation": 0,
+   "best_fitness": 0.10218475807122385,
+   "mean_fitness": 0.03168024194467879,
+   "mean_prob_dev_from_half": 0.05836987671526792,
+   "cumulative_evals": 6
+  },
+  {
+   "generation": 1,
+   "best_fitness": 0.10218475807122385,
+   "mean_fitness": 0.05323965604135878,
+   "mean_prob_dev_from_half": 0.11660798061577632,
+   "cumulative_evals": 12
+  },
+  {
+   "generation": 2,
+   "best_fitness": 0.10218475807122385,
+   "mean_fitness": 0.02728944030268146,
+   "mean_prob_dev_from_half": 0.1864976169561347,
+   "cumulative_evals": 18
+  },
+  {
+   "generation": 3,
+   "best_fitness": 0.11372103064356709,
+   "mean_fitness": 0.06627003955226413,
+   "mean_prob_dev_from_half": 0.22194978220961978,
+   "cumulative_evals": 24
+  },
+  {
+   "generation": 4,
+   "best_fitness": 0.11372103064356709,
+   "mean_fitness": 0.04129808518959655,
+   "mean_prob_dev_from_half": 0.24358044887884256,
+   "cumulative_evals": 30
+  },
+  {
+   "generation": 5,
+   "best_fitness": 0.11372103064356709,
+   "mean_fitness": 0.03728086231460397,
+   "mean_prob_dev_from_half": 0.26046290314877385,
+   "cumulative_evals": 35
+  },
+  {
+   "generation": 6,
+   "best_fitness": 0.11372103064356709,
+   "mean_fitness": 0.07105754362662615,
+   "mean_prob_dev_from_half": 0.2721768394779709,
+   "cumulative_evals": 41
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+"step","relative_path","exists_in_package","file_size_bytes","file_type","relationship","note"
+"Step 19","STEP19_DATA_INTEGRATION_REPORT.md","true","7523",".md","Report or audit","Methods, results, or audit evidence for this step."
+"Step 19","DATA_SOURCES.md","true","8191",".md","Report or audit","Methods, results, or audit evidence for this step."
+"Step 19","MISSING_DATA.md","true","14729",".md","Report or audit","Methods, results, or audit evidence for this step."
+"Step 19","data/DATA_INVENTORY.csv","true","23152",".csv","Dataset or provenance","Canonical data/provenance path; retained in place."

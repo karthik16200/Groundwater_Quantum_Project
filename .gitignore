@@ -1,0 +1,91 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+instance/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp
+
+# --- Data (large / binary; do not commit raw data to git) ---
+data/raw/*
+data/external/*
+data/processed/*
+data/groundwater/*
+!data/raw/.gitkeep
+!data/external/.gitkeep
+!data/processed/.gitkeep
+!data/groundwater/.gitkeep
+
+# --- GIS large binaries ---
+gis/rasters/*
+gis/vectors/*
+gis/derived/*
+gis/outputs/*
+!gis/rasters/.gitkeep
+!gis/vectors/.gitkeep
+!gis/derived/.gitkeep
+!gis/outputs/.gitkeep
+!gis/derived/common_grid_spec.json
+!gis/outputs/Anantapur_Groundwater_Potential_Metadata.json
+
+# --- Model artifacts (can be large) ---
+models/*/*.h5
+models/*/*.pkl
+models/*/*.joblib
+models/*/*.keras
+
+# --- Logs ---
+logs/*.log
+
+# --- Synthetic test data must never look like it belongs to real results ---
+# (kept in git for transparency, but flagged here as a reminder)
+# data/synthetic_test/  -- intentionally NOT ignored; keep visible/tracked
+
+
+# Local credentials and account storage
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.sqlite*
+*.db
+*.db-*
+webapp-auth-*/
+
+# Local archives, executables and generated workspace files
+*.exe
+*.zip
+*.7z
+*.tar.gz
+*.log
+*.joblib
+*.pkl
+*.keras
+*.h5
+*.tif
+*.tiff
+*.gpkg
+*.qgs~
+*.qgz~
+archive/
+outputs/logs/
+outputs/metrics/*checkpoints/
+outputs/predictions/
+outputs/configs/*partition_assignments.csv
+results/predictions/*
+!results/predictions/.gitkeep

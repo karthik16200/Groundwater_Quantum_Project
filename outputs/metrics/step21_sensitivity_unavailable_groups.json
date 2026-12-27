@@ -1,0 +1,12 @@
+{
+ "not_available_feature_groups": [
+  "rainfall",
+  "soil",
+  "geology/lithology",
+  "LULC",
+  "NDVI",
+  "lineaments"
+ ],
+ "reason": "never obtained for this project - see MISSING_DATA.md and STEP19_DATA_INTEGRATION_REPORT.md",
+ "fabricated_substitute_used": false
+}

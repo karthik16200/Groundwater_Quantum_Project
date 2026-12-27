@@ -1,0 +1,4 @@
+comparison,earlier_month,later_month,n_station_year_pairs,n_stations,n_coordinate_groups,mean_station_year_difference_m,median_station_year_difference_m,mean_station_mean_difference_m,median_coordinate_group_difference_m,coordinate_cluster_bootstrap_median_ci_low_m,coordinate_cluster_bootstrap_median_ci_high_m,wilcoxon_location_group_statistic,wilcoxon_location_group_p_value,positive_fraction_location_groups,wilcoxon_fdr_q_value_three_comparisons
+May_minus_November,5,11,1205,172,167,3.2467884,2.21,3.9558096,3.1975,2.838,3.5925,18,5.1412006e-29,0.97005988,1.5423602e-28
+August_minus_November,8,11,1140,173,169,1.8143333,1.075,1.7575797,1.545,1.3128571,1.705,362,2.1671924e-26,0.9112426,3.2507886e-26
+January_minus_May,1,5,1138,170,165,-1.6015202,-1.425,-0.87024001,-1.3847368,-1.6421429,-0.92666667,3836,9.593359e-07,0.31515152,9.593359e-07

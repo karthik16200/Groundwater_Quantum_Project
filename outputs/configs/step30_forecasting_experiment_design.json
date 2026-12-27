@@ -1,0 +1,60 @@
+{
+  "status": "design_only_not_run",
+  "target": "CGWB quarterly depth-to-water observation (m bgl), separate from PERENNIAL/DRY classification",
+  "grouping_unit": "six-decimal coordinate group; station IDs at identical coordinates stay together",
+  "cohort_periods": [
+    {
+      "name": "training",
+      "start_year": 1996,
+      "end_year": 2008,
+      "minimum_observations_per_location": 4,
+      "quota": 100,
+      "eligible_coordinate_groups": 166
+    },
+    {
+      "name": "validation",
+      "start_year": 2009,
+      "end_year": 2012,
+      "minimum_observations_per_location": 2,
+      "quota": 30,
+      "eligible_coordinate_groups": 117
+    },
+    {
+      "name": "test",
+      "start_year": 2013,
+      "end_year": 2016,
+      "minimum_observations_per_location": 2,
+      "quota": 40,
+      "eligible_coordinate_groups": 62
+    }
+  ],
+  "proposed_disjoint_location_quotas": {
+    "training": 100,
+    "validation": 30,
+    "test": 40
+  },
+  "max_flow_feasible_allocations": {
+    "training": 100,
+    "validation": 30,
+    "test": 40
+  },
+  "max_flow_total": 170,
+  "quota_feasible": true,
+  "partition_selection_rule": "Freeze a deterministic location-group assignment using observation availability and geographic coverage only, before fitting; do not inspect depth outcomes or scores.",
+  "validation_protocol": "Fit/tune using training groups and observations from 1996-2008; evaluate validation groups only on 2009-2012; freeze model choices; refit on training+validation groups using records no later than 2012; evaluate once on disjoint test groups using 2013-2016 observations.",
+  "comparators": [
+    "training-set global mean",
+    "training-set survey-month climatology",
+    "training-only linear year plus survey-month baseline",
+    "Step 26 Ridge with terrain/hydrology and calendar terms",
+    "Step 26 Random Forest with the same inputs"
+  ],
+  "metrics": [
+    "MAE",
+    "RMSE",
+    "R2 where defined"
+  ],
+  "uncertainty": "paired differences with coordinate-group bootstrap; also report per-period and per-survey-month results",
+  "predictors": "Only the existing nine verified static Step 26 station features plus survey month/calendar year. No time-matched rainfall, pumping, or changing aquifer covariates are presently available.",
+  "limitations": "Exploratory only: about 40 independent test coordinate groups, sparse records, no date-specific rainfall, and temporal extrapolation of static-feature models. This is groundwater-depth prediction, not a groundwater-potential map validation."
+}

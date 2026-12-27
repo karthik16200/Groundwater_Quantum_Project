@@ -1,0 +1,11 @@
+,T_A_latest_reading,T_D_all_readings_mean,T_B_premonsoon_May_mean_1998_2016,T_C_postmonsoon_Nov_mean_1998_2016,T_E_single_date_May_2006
+elevation_m,0.155,0.19,0.124,0.117,0.076
+slope_deg,-0.016,-0.002,-0.006,-0.084,-0.062
+profile_curvature,0.088,0.077,0.076,0.087,0.098
+twi,-0.018,-0.02,-0.03,0.028,0.01
+drainage_density_km_per_km2,0.017,0.055,0.072,0.112,0.083
+dist_to_drainage_m,0.082,0.036,0.011,0.003,0.064
+dist_to_waterbody_m,-0.03,-0.086,-0.029,-0.022,0.053
+aspect_sin,-0.022,0.007,0.034,0.028,0.056
+aspect_cos,-0.026,-0.016,0.003,0.072,0.063
+well_density_per_km2,0.194,0.214,0.194,0.234,0.127

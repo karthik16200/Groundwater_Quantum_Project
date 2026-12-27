@@ -1,0 +1,6 @@
+feature_group,n_channels,channels,roc_auc,pr_auc_dry,balanced_accuracy,macro_f1,dry_precision,dry_recall
+"full_8layer_9channel (baseline, = step17 RF row)",9,"elevation_m,slope_deg,profile_curvature,twi,drainage_density_km_per_km2,dist_to_drainage_m,dist_to_waterbody_m,aspect_sin,aspect_cos",0.8761989753759709,0.09288489080932319,0.5197521070897372,0.5333691728745872,0.25,0.04
+terrain_only (elevation+slope+curvature+twi+aspect),6,"elevation_m,slope_deg,profile_curvature,twi,aspect_sin,aspect_cos",0.6441910428028425,0.0071505845819399925,0.5,0.4989692421868558,0.0,0.0
+hydrology_only (drainage density+dist_drainage+dist_waterbody),3,"drainage_density_km_per_km2,dist_to_drainage_m,dist_to_waterbody_m",0.8325202445876716,0.07571970872182059,0.5396694761196497,0.563402359541292,0.3333333333333333,0.08
+terrain_without_elevation,5,"slope_deg,profile_curvature,twi,aspect_sin,aspect_cos",0.6579342257478102,0.00828007281564392,0.5,0.4989692421868558,0.0,0.0
+hydrology_without_dist_waterbody,2,"drainage_density_km_per_km2,dist_to_drainage_m",0.46842505371013055,0.004780501116906647,0.5174417451660882,0.4941793227584655,0.007272727272727273,0.08

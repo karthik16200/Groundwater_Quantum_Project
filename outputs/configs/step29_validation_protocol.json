@@ -1,0 +1,110 @@
+{
+  "step": 29,
+  "block_origin": "fixed EPSG:32643 grid origin at (0,0) metres; held-out coordinates do not shift the grid",
+  "final_test_data": "Not used for scale selection, partitioning, fitting or scoring. The runner loads only legacy train and validation files; the split file was inspected after the experiment only to verify exclusion counts.",
+  "scale_selection_data": "legacy train_samples.csv only, n=4400 (17 DRY)",
+  "training_extent_km": [
+    180.9587586264084,
+    163.3309506986751
+  ],
+  "training_dry_bbox_bounds_utm_m": [
+    693283.8790943158,
+    712419.0439674295,
+    1659739.3151503725,
+    1668316.620620669
+  ],
+  "training_dry_bbox_size_km": [
+    19.13516487311374,
+    8.577305470296647
+  ],
+  "candidate_designs": [
+    {
+      "design": "5km_block_0m",
+      "block_m": 5000,
+      "buffer_m": 0,
+      "rationale": "5 km existing block scale, no buffer: isolates blocked-fold effect.",
+      "repeats": 1,
+      "legacy_training_dry_groups": 7,
+      "training_area_width_km": 180.9587586264084,
+      "training_area_height_km": 163.3309506986751,
+      "legacy_training_dry_bbox_width_km": 19.13516487311374,
+      "legacy_training_dry_bbox_height_km": 8.577305470296647
+    },
+    {
+      "design": "5km_block_2km_buffer",
+      "block_m": 5000,
+      "buffer_m": 2000,
+      "rationale": "Review 2 / Step 17 reference scale and buffer.",
+      "repeats": 2,
+      "legacy_training_dry_groups": 7,
+      "training_area_width_km": 180.9587586264084,
+      "training_area_height_km": 163.3309506986751,
+      "legacy_training_dry_bbox_width_km": 19.13516487311374,
+      "legacy_training_dry_bbox_height_km": 8.577305470296647
+    },
+    {
+      "design": "5km_block_5km_buffer",
+      "block_m": 5000,
+      "buffer_m": 5000,
+      "rationale": "Same cells; buffer expanded to one block width to reduce neighbour dependence.",
+      "repeats": 1,
+      "legacy_training_dry_groups": 7,
+      "training_area_width_km": 180.9587586264084,
+      "training_area_height_km": 163.3309506986751,
+      "legacy_training_dry_bbox_width_km": 19.13516487311374,
+      "legacy_training_dry_bbox_height_km": 8.577305470296647
+    },
+    {
+      "design": "10km_block_5km_buffer",
+      "block_m": 10000,
+      "buffer_m": 5000,
+      "rationale": "Larger blocks near the training-only 10\u201320 km target-correlation decay range, with 5 km separation.",
+      "repeats": 1,
+      "legacy_training_dry_groups": 4,
+      "training_area_width_km": 180.9587586264084,
+      "training_area_height_km": 163.3309506986751,
+      "legacy_training_dry_bbox_width_km": 19.13516487311374,
+      "legacy_training_dry_bbox_height_km": 8.577305470296647
+    },
+    {
+      "design": "20km_block_10km_buffer",
+      "block_m": 20000,
+      "buffer_m": 10000,
+      "rationale": "Cluster-scale stress test: 20 km approximates training DRY-cluster width; 10 km approximates its half-height.",
+      "repeats": 1,
+      "legacy_training_dry_groups": 3,
+      "training_area_width_km": 180.9587586264084,
+      "training_area_height_km": 163.3309506986751,
+      "legacy_training_dry_bbox_width_km": 19.13516487311374,
+      "legacy_training_dry_bbox_height_km": 8.577305470296647
+    }
+  ],
+  "repeats": {
+    "5km_block_0m": [
+      42
+    ],
+    "5km_block_2km_buffer": [
+      42,
+      2027
+    ],
+    "5km_block_5km_buffer": [
+      42
+    ],
+    "10km_block_5km_buffer": [
+      42
+    ],
+    "20km_block_10km_buffer": [
+      42
+    ]
+  },
+  "autocorrelation_method": "500,000 randomly sampled distinct point pairs from training cohort; pairwise Pearson correlations in distance bands.",
+  "geographic_cluster_holdout": "Hold legacy-training DRY spatial envelope from development cohort; expected infeasible if no DRY remains for training.",
+  "qi_cnn_search_budget_max_unique_configs": 4,
+  "qi_search": "Existing 15-bit Step 17 QIEA; population=2, generations=2; one buffered inner spatial validation fold.",
+  "fixed_estimators": {
+    "RF": "300 trees, min_samples_leaf=3, balanced_subsample",
+    "DNN": "32/16 hidden units, dropout=.3, Adam .001, max 60 epochs, patience 8",
+    "CNN": "9x9 patches, filters 16/32, dense32, dropout .3, Adam .001, 8 epochs"
+  },
+  "note": "Partition sizes were declared from the legacy training-only extent, spatial autocorrelation and DRY-cluster scale before model metrics were evaluated."
+}

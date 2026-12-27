@@ -1,0 +1,25 @@
+{
+  "n_rows": 5755,
+  "n_stations": 201,
+  "missing_depth": 0,
+  "duplicate_station_quarter_rows": 0,
+  "duplicate_coordinate_stations": 18,
+  "negative_depth_rows": 1,
+  "date_range": "May 1996 - Jan 2017",
+  "months_present": [
+    1,
+    5,
+    8,
+    11
+  ],
+  "invalid_coordinates": 0,
+  "stations_with_raster_features": 201,
+  "stations_latest_reading_before_2015": 141,
+  "stations_per_year_min_max": [
+    19,
+    129
+  ],
+  "share_variance_between_stations": 0.718572548598978,
+  "share_variance_within_station_time": 0.2813785500193712,
+  "split_half_spearman_station_mean": 0.9703390997568736
+}

@@ -1,0 +1,8 @@
+"step","relative_path","exists_in_package","file_size_bytes","file_type","relationship","note"
+"Step 13","logs/step13_rf_regression_training.log","true","932",".log","Execution log","Preserved run record; a log alone is not evidence of scientific validity."
+"Step 13","src/models/cgwb_depth_experiment.py","true","8056",".py","Implementation source","Canonical source path; referenced here and not duplicated."
+"Step 13","src/models/train_rf_regression_groundwater_depth.py","true","7367",".py","Implementation source","Canonical source path; referenced here and not duplicated."
+"Step 13","data/groundwater/Anantapur_CGWB_WaterLevel_long.csv","true","375890",".csv","Dataset or provenance","Canonical data/provenance path; retained in place."
+"Step 13","data/processed/groundwater_depth_regression_dataset.csv","true","51014",".csv","Dataset or provenance","Canonical data/provenance path; retained in place."
+"Step 13","TARGET_METHODOLOGY.md","true","7950",".md","Report or audit","Methods, results, or audit evidence for this step."
+"Step 13","TARGET_AUDIT.md","true","5016",".md","Report or audit","Methods, results, or audit evidence for this step."

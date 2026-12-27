@@ -1,0 +1,5 @@
+"step","relative_path","exists_in_package","file_size_bytes","file_type","relationship","note"
+"Step 1","logs/installed_versions_step1.txt","true","269",".txt","Execution log","Preserved run record; a log alone is not evidence of scientific validity."
+"Step 1","logs/test_environment_step1_run.log","true","5518",".log","Execution log","Preserved run record; a log alone is not evidence of scientific validity."
+"Step 1","STEP_1_TO_11_FINAL_AUDIT.md","true","4272",".md","Report or audit","Methods, results, or audit evidence for this step."
+"Step 1","requirements.txt","true","1146",".txt","Configuration, inventory, or other evidence","Canonical project record linked to this step."

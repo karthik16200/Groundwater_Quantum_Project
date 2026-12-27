@@ -1,0 +1,880 @@
+{
+  "step": 27,
+  "project_title": "Quantum-Inspired Deep Learning Models for Mapping of Groundwater Potential",
+  "study_area": "Anantapur District, Andhra Pradesh, India",
+  "classification": {
+    "target": "SOI well-status proxy; y=1 DRY and y=0 PERENNIAL",
+    "feature_table": "data\\processed\\final_groundwater_features_v2.csv",
+    "feature_table_sha256": "10DF0ABF3AD33AD4B25BA447EC8EDA878721319449E31013EBC448291D6C0DA1",
+    "cnn_stack": "gis\\derived\\Anantapur_GroundwaterPotential_CNN_8Band_UTM43N.tif",
+    "cnn_stack_sha256": "124221E2D8009A49074F92B11F1BF0CF22CA2A481F3F00C1DDDE18873B03E2FB",
+    "outer_validation": "Reused Step 17 five-fold 5-km spatial blocks with 2-km train-test buffer",
+    "existing_predictions": "Step 17 saved OOF values verified against regenerated sample IDs, labels, blocks and folds",
+    "existing_models": {
+      "Random Forest": {
+        "source": "src/models/step17_run_cv.py",
+        "configuration": "300 trees; min_samples_leaf=3; balanced_subsample; 9 center channels"
+      },
+      "DNN (MLP)": {
+        "source": "src/models/step17_run_cv.py",
+        "configuration": "32/16 hidden units, dropout=0.3, Adam 0.001; up to 60 epochs with inner block early stopping"
+      },
+      "CNN (baseline, spatial patches)": {
+        "source": "src/models/step17_run_cv.py",
+        "configuration": "9x9 patches; 16/32 conv filters; dense=32; dropout=0.3; Adam 0.001; 8 epochs"
+      },
+      "Quantum-inspired CNN (QIEA-optimised)": {
+        "source": "src/models/step17_run_qi_cnn.py and outputs/metrics/step17_qi_checkpoints/fold*.json",
+        "configuration": "Nested QIEA run; 42 evaluations per outer fold; PR-AUC fitness"
+      },
+      "CNN, budget-matched random search (control)": {
+        "source": "src/models/step17_run_qi_cnn.py and outputs/metrics/step17_qi_checkpoints/fold*.json",
+        "configuration": "Nested random-search control; same 42 evaluations per outer fold"
+      }
+    },
+    "new_model": "HistGradientBoostingClassifier",
+    "feature_columns": [
+      "elevation_m",
+      "slope_deg",
+      "profile_curvature",
+      "twi",
+      "drainage_density_km_per_km2",
+      "dist_to_drainage_m",
+      "dist_to_waterbody_m",
+      "aspect_sin",
+      "aspect_cos"
+    ],
+    "tuning": "8 predeclared configurations; two inner StratifiedGroupKFold spatial-block folds with the Step 17 2-km buffer; select mean DRY average precision; refit on outer training fold",
+    "grid": [
+      {
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 7,
+        "min_samples_leaf": 5,
+        "l2_regularization": 0.0
+      },
+      {
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 7,
+        "min_samples_leaf": 5,
+        "l2_regularization": 1.0
+      },
+      {
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 7,
+        "min_samples_leaf": 10,
+        "l2_regularization": 0.0
+      },
+      {
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 7,
+        "min_samples_leaf": 10,
+        "l2_regularization": 1.0
+      },
+      {
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 5,
+        "l2_regularization": 0.0
+      },
+      {
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 5,
+        "l2_regularization": 1.0
+      },
+      {
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 10,
+        "l2_regularization": 0.0
+      },
+      {
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 10,
+        "l2_regularization": 1.0
+      }
+    ],
+    "class_weight": "training-fold-only inverse prevalence, capped at 50; threshold fixed at 0.5 to match Step 17",
+    "fold_counts": [
+      {
+        "fold": 0,
+        "n_train": 3933,
+        "n_test": 1214,
+        "train_dry": 18,
+        "test_dry": 4,
+        "dropped_by_buffer": 929,
+        "min_test_to_train_dist_m": 2001.6561938971226,
+        "median_test_to_train_dist_m": 3158.0359059667308,
+        "min_testDRY_to_trainDRY_dist_m": 2875.386227378618
+      },
+      {
+        "fold": 1,
+        "n_train": 3844,
+        "n_test": 1216,
+        "train_dry": 18,
+        "test_dry": 4,
+        "dropped_by_buffer": 1016,
+        "min_test_to_train_dist_m": 2002.2720591282844,
+        "median_test_to_train_dist_m": 3051.5150890418226,
+        "min_testDRY_to_trainDRY_dist_m": 2653.1366091066243
+      },
+      {
+        "fold": 2,
+        "n_train": 3914,
+        "n_test": 1217,
+        "train_dry": 13,
+        "test_dry": 8,
+        "dropped_by_buffer": 945,
+        "min_test_to_train_dist_m": 2001.6561938971226,
+        "median_test_to_train_dist_m": 3141.9117397630803,
+        "min_testDRY_to_trainDRY_dist_m": 2210.1011905444716
+      },
+      {
+        "fold": 3,
+        "n_train": 3868,
+        "n_test": 1215,
+        "train_dry": 20,
+        "test_dry": 5,
+        "dropped_by_buffer": 993,
+        "min_test_to_train_dist_m": 2000.1763725223966,
+        "median_test_to_train_dist_m": 3046.292686758991,
+        "min_testDRY_to_trainDRY_dist_m": 2210.1011905444716
+      },
+      {
+        "fold": 4,
+        "n_train": 3716,
+        "n_test": 1214,
+        "train_dry": 18,
+        "test_dry": 4,
+        "dropped_by_buffer": 1146,
+        "min_test_to_train_dist_m": 2000.2388322058955,
+        "median_test_to_train_dist_m": 2896.7948401587864,
+        "min_testDRY_to_trainDRY_dist_m": 2179.993750273207
+      }
+    ],
+    "step17_nested_search_configs_by_fold": [
+      {
+        "fold": 0,
+        "n_evals_per_method": 42,
+        "qi_inner_pr_auc": 0.37301288745634287,
+        "random_search_inner_pr_auc": 0.29152928529961514,
+        "qi_config": {
+          "layers": [
+            "elevation_m",
+            "profile_curvature",
+            "drainage_density_km_per_km2",
+            "dist_to_waterbody_m"
+          ],
+          "channels": [
+            0,
+            2,
+            4,
+            6
+          ],
+          "patch": 5,
+          "f1": 16,
+          "f2": 16,
+          "dense": 16,
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "random_search_config": {
+          "layers": [
+            "elevation_m",
+            "profile_curvature",
+            "drainage_density_km_per_km2",
+            "dist_to_waterbody_m"
+          ],
+          "channels": [
+            0,
+            2,
+            4,
+            6
+          ],
+          "patch": 11,
+          "f1": 16,
+          "f2": 16,
+          "dense": 32,
+          "dropout": 0.4,
+          "lr": 0.003
+        }
+      },
+      {
+        "fold": 1,
+        "n_evals_per_method": 42,
+        "qi_inner_pr_auc": 0.15878630463380894,
+        "random_search_inner_pr_auc": 0.13378110071048235,
+        "qi_config": {
+          "layers": [
+            "slope_deg",
+            "aspect_deg",
+            "profile_curvature",
+            "drainage_density_km_per_km2",
+            "dist_to_drainage_m",
+            "dist_to_waterbody_m"
+          ],
+          "channels": [
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "patch": 11,
+          "f1": 16,
+          "f2": 32,
+          "dense": 16,
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "random_search_config": {
+          "layers": [
+            "slope_deg",
+            "profile_curvature",
+            "drainage_density_km_per_km2",
+            "dist_to_waterbody_m"
+          ],
+          "channels": [
+            1,
+            2,
+            4,
+            6
+          ],
+          "patch": 11,
+          "f1": 8,
+          "f2": 32,
+          "dense": 16,
+          "dropout": 0.4,
+          "lr": 0.003
+        }
+      },
+      {
+        "fold": 2,
+        "n_evals_per_method": 42,
+        "qi_inner_pr_auc": 0.12065780003258682,
+        "random_search_inner_pr_auc": 0.049015708366390534,
+        "qi_config": {
+          "layers": [
+            "drainage_density_km_per_km2",
+            "dist_to_drainage_m",
+            "dist_to_waterbody_m"
+          ],
+          "channels": [
+            4,
+            5,
+            6
+          ],
+          "patch": 11,
+          "f1": 16,
+          "f2": 32,
+          "dense": 16,
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "random_search_config": {
+          "layers": [
+            "elevation_m",
+            "profile_curvature",
+            "dist_to_drainage_m",
+            "dist_to_waterbody_m"
+          ],
+          "channels": [
+            0,
+            2,
+            5,
+            6
+          ],
+          "patch": 9,
+          "f1": 16,
+          "f2": 32,
+          "dense": 32,
+          "dropout": 0.2,
+          "lr": 0.003
+        }
+      },
+      {
+        "fold": 3,
+        "n_evals_per_method": 42,
+        "qi_inner_pr_auc": 0.5684978310382618,
+        "random_search_inner_pr_auc": 0.538249552975558,
+        "qi_config": {
+          "layers": [
+            "elevation_m",
+            "aspect_deg",
+            "profile_curvature",
+            "twi",
+            "dist_to_drainage_m",
+            "dist_to_waterbody_m"
+          ],
+          "channels": [
+            0,
+            2,
+            3,
+            5,
+            6,
+            7,
+            8
+          ],
+          "patch": 5,
+          "f1": 16,
+          "f2": 16,
+          "dense": 32,
+          "dropout": 0.2,
+          "lr": 0.003
+        },
+        "random_search_config": {
+          "layers": [
+            "elevation_m",
+            "profile_curvature",
+            "twi",
+            "dist_to_drainage_m",
+            "dist_to_waterbody_m"
+          ],
+          "channels": [
+            0,
+            2,
+            3,
+            5,
+            6
+          ],
+          "patch": 11,
+          "f1": 16,
+          "f2": 16,
+          "dense": 32,
+          "dropout": 0.2,
+          "lr": 0.001
+        }
+      },
+      {
+        "fold": 4,
+        "n_evals_per_method": 42,
+        "qi_inner_pr_auc": 0.2958488131122918,
+        "random_search_inner_pr_auc": 0.15515732944637445,
+        "qi_config": {
+          "layers": [
+            "elevation_m",
+            "aspect_deg",
+            "profile_curvature",
+            "dist_to_waterbody_m"
+          ],
+          "channels": [
+            0,
+            2,
+            6,
+            7,
+            8
+          ],
+          "patch": 5,
+          "f1": 8,
+          "f2": 32,
+          "dense": 16,
+          "dropout": 0.2,
+          "lr": 0.001
+        },
+        "random_search_config": {
+          "layers": [
+            "elevation_m",
+            "slope_deg",
+            "aspect_deg",
+            "twi",
+            "dist_to_drainage_m",
+            "dist_to_waterbody_m"
+          ],
+          "channels": [
+            0,
+            1,
+            3,
+            5,
+            6,
+            7,
+            8
+          ],
+          "patch": 11,
+          "f1": 16,
+          "f2": 32,
+          "dense": 32,
+          "dropout": 0.2,
+          "lr": 0.003
+        }
+      }
+    ],
+    "new_model_source": "src/analysis/step27_extended_model_benchmark.py",
+    "selected_configs_by_outer_fold": {
+      "0": {
+        "config_id": 5,
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 5,
+        "l2_regularization": 1.0,
+        "inner_mean_average_precision_dry": 0.31591727490264426,
+        "outer_train_n": 3933,
+        "outer_train_dry": 18,
+        "outer_test_n": 1214,
+        "outer_test_dry": 4
+      },
+      "1": {
+        "config_id": 3,
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 7,
+        "min_samples_leaf": 10,
+        "l2_regularization": 1.0,
+        "inner_mean_average_precision_dry": 0.0112597058339006,
+        "outer_train_n": 3844,
+        "outer_train_dry": 18,
+        "outer_test_n": 1216,
+        "outer_test_dry": 4
+      },
+      "2": {
+        "config_id": 5,
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 5,
+        "l2_regularization": 1.0,
+        "inner_mean_average_precision_dry": 0.02482763293526695,
+        "outer_train_n": 3914,
+        "outer_train_dry": 13,
+        "outer_test_n": 1217,
+        "outer_test_dry": 8
+      },
+      "3": {
+        "config_id": 7,
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 10,
+        "l2_regularization": 1.0,
+        "inner_mean_average_precision_dry": 0.31521648021372606,
+        "outer_train_n": 3868,
+        "outer_train_dry": 20,
+        "outer_test_n": 1215,
+        "outer_test_dry": 5
+      },
+      "4": {
+        "config_id": 6,
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 10,
+        "l2_regularization": 0.0,
+        "inner_mean_average_precision_dry": 0.0163338127455494,
+        "outer_train_n": 3716,
+        "outer_train_dry": 18,
+        "outer_test_n": 1214,
+        "outer_test_dry": 4
+      }
+    }
+  },
+  "depth_regression": {
+    "target": "T_C_postmonsoon_Nov_mean_1998_2016",
+    "feature_table": "data\\processed\\groundwater_depth_regression_dataset.csv",
+    "feature_table_sha256": "1B42697DBB77AB9A1CD733AA2AFA2A1C3D3314EDB1DB2571C89DCCD0B517138D",
+    "n_stations": 160,
+    "n_spatial_blocks": 56,
+    "unit": "m below ground level",
+    "validation": "Same Step 26 five repeats x five 20-km spatial-block folds; all observations are one T_C aggregate per station; inner 2-fold GroupKFold by spatial block selects minimum MAE",
+    "new_model": "HistGradientBoostingRegressor",
+    "feature_columns": [
+      "elevation_m",
+      "slope_deg",
+      "profile_curvature",
+      "twi",
+      "drainage_density_km_per_km2",
+      "dist_to_drainage_m",
+      "dist_to_waterbody_m",
+      "aspect_sin",
+      "aspect_cos"
+    ],
+    "grid": [
+      {
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 5,
+        "min_samples_leaf": 5,
+        "l2_regularization": 1.0
+      },
+      {
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 5,
+        "min_samples_leaf": 10,
+        "l2_regularization": 1.0
+      },
+      {
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 10,
+        "min_samples_leaf": 5,
+        "l2_regularization": 1.0
+      },
+      {
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 10,
+        "min_samples_leaf": 10,
+        "l2_regularization": 1.0
+      }
+    ],
+    "selected_configs_by_repeat_and_fold": {
+      "repeat_0_fold_0": {
+        "config_id": 1,
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 5,
+        "min_samples_leaf": 10,
+        "l2_regularization": 1.0,
+        "inner_mean_mae_m": 5.0440832747715625,
+        "train_n": 120,
+        "test_n": 40,
+        "train_blocks": 44,
+        "test_blocks": 12
+      },
+      "repeat_0_fold_1": {
+        "config_id": 3,
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 10,
+        "min_samples_leaf": 10,
+        "l2_regularization": 1.0,
+        "inner_mean_mae_m": 4.408058612129232,
+        "train_n": 122,
+        "test_n": 38,
+        "train_blocks": 45,
+        "test_blocks": 11
+      },
+      "repeat_0_fold_2": {
+        "config_id": 0,
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 5,
+        "min_samples_leaf": 5,
+        "l2_regularization": 1.0,
+        "inner_mean_mae_m": 4.995232950323838,
+        "train_n": 131,
+        "test_n": 29,
+        "train_blocks": 45,
+        "test_blocks": 11
+      },
+      "repeat_0_fold_3": {
+        "config_id": 3,
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 10,
+        "min_samples_leaf": 10,
+        "l2_regularization": 1.0,
+        "inner_mean_mae_m": 5.009459165051852,
+        "train_n": 131,
+        "test_n": 29,
+        "train_blocks": 45,
+        "test_blocks": 11
+      },
+      "repeat_0_fold_4": {
+        "config_id": 1,
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 5,
+        "min_samples_leaf": 10,
+        "l2_regularization": 1.0,
+        "inner_mean_mae_m": 4.675941728472059,
+        "train_n": 136,
+        "test_n": 24,
+        "train_blocks": 45,
+        "test_blocks": 11
+      },
+      "repeat_1_fold_0": {
+        "config_id": 3,
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 10,
+        "min_samples_leaf": 10,
+        "l2_regularization": 1.0,
+        "inner_mean_mae_m": 4.946345886888262,
+        "train_n": 134,
+        "test_n": 26,
+        "train_blocks": 44,
+        "test_blocks": 12
+      },
+      "repeat_1_fold_1": {
+        "config_id": 3,
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 10,
+        "min_samples_leaf": 10,
+        "l2_regularization": 1.0,
+        "inner_mean_mae_m": 4.626746708458192,
+        "train_n": 120,
+        "test_n": 40,
+        "train_blocks": 45,
+        "test_blocks": 11
+      },
+      "repeat_1_fold_2": {
+        "config_id": 1,
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 5,
+        "min_samples_leaf": 10,
+        "l2_regularization": 1.0,
+        "inner_mean_mae_m": 5.07524588676889,
+        "train_n": 131,
+        "test_n": 29,
+        "train_blocks": 45,
+        "test_blocks": 11
+      },
+      "repeat_1_fold_3": {
+        "config_id": 1,
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 5,
+        "min_samples_leaf": 10,
+        "l2_regularization": 1.0,
+        "inner_mean_mae_m": 5.293257746333669,
+        "train_n": 125,
+        "test_n": 35,
+        "train_blocks": 45,
+        "test_blocks": 11
+      },
+      "repeat_1_fold_4": {
+        "config_id": 0,
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 5,
+        "min_samples_leaf": 5,
+        "l2_regularization": 1.0,
+        "inner_mean_mae_m": 5.058028774558128,
+        "train_n": 130,
+        "test_n": 30,
+        "train_blocks": 45,
+        "test_blocks": 11
+      },
+      "repeat_2_fold_0": {
+        "config_id": 3,
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 10,
+        "min_samples_leaf": 10,
+        "l2_regularization": 1.0,
+        "inner_mean_mae_m": 4.935757171041725,
+        "train_n": 133,
+        "test_n": 27,
+        "train_blocks": 44,
+        "test_blocks": 12
+      },
+      "repeat_2_fold_1": {
+        "config_id": 0,
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 5,
+        "min_samples_leaf": 5,
+        "l2_regularization": 1.0,
+        "inner_mean_mae_m": 4.573904407962339,
+        "train_n": 126,
+        "test_n": 34,
+        "train_blocks": 45,
+        "test_blocks": 11
+      },
+      "repeat_2_fold_2": {
+        "config_id": 3,
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 10,
+        "min_samples_leaf": 10,
+        "l2_regularization": 1.0,
+        "inner_mean_mae_m": 5.518082231318662,
+        "train_n": 124,
+        "test_n": 36,
+        "train_blocks": 45,
+        "test_blocks": 11
+      },
+      "repeat_2_fold_3": {
+        "config_id": 3,
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 10,
+        "min_samples_leaf": 10,
+        "l2_regularization": 1.0,
+        "inner_mean_mae_m": 4.851357317239611,
+        "train_n": 127,
+        "test_n": 33,
+        "train_blocks": 45,
+        "test_blocks": 11
+      },
+      "repeat_2_fold_4": {
+        "config_id": 1,
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 5,
+        "min_samples_leaf": 10,
+        "l2_regularization": 1.0,
+        "inner_mean_mae_m": 4.719014682874668,
+        "train_n": 130,
+        "test_n": 30,
+        "train_blocks": 45,
+        "test_blocks": 11
+      },
+      "repeat_3_fold_0": {
+        "config_id": 3,
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 10,
+        "min_samples_leaf": 10,
+        "l2_regularization": 1.0,
+        "inner_mean_mae_m": 5.040480104329015,
+        "train_n": 126,
+        "test_n": 34,
+        "train_blocks": 44,
+        "test_blocks": 12
+      },
+      "repeat_3_fold_1": {
+        "config_id": 0,
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 5,
+        "min_samples_leaf": 5,
+        "l2_regularization": 1.0,
+        "inner_mean_mae_m": 4.341100514490707,
+        "train_n": 127,
+        "test_n": 33,
+        "train_blocks": 45,
+        "test_blocks": 11
+      },
+      "repeat_3_fold_2": {
+        "config_id": 1,
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 5,
+        "min_samples_leaf": 10,
+        "l2_regularization": 1.0,
+        "inner_mean_mae_m": 4.93956526868641,
+        "train_n": 131,
+        "test_n": 29,
+        "train_blocks": 45,
+        "test_blocks": 11
+      },
+      "repeat_3_fold_3": {
+        "config_id": 1,
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 5,
+        "min_samples_leaf": 10,
+        "l2_regularization": 1.0,
+        "inner_mean_mae_m": 5.188208230234862,
+        "train_n": 131,
+        "test_n": 29,
+        "train_blocks": 45,
+        "test_blocks": 11
+      },
+      "repeat_3_fold_4": {
+        "config_id": 3,
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 10,
+        "min_samples_leaf": 10,
+        "l2_regularization": 1.0,
+        "inner_mean_mae_m": 4.572354517471333,
+        "train_n": 125,
+        "test_n": 35,
+        "train_blocks": 45,
+        "test_blocks": 11
+      },
+      "repeat_4_fold_0": {
+        "config_id": 2,
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 10,
+        "min_samples_leaf": 5,
+        "l2_regularization": 1.0,
+        "inner_mean_mae_m": 5.0903406342130095,
+        "train_n": 128,
+        "test_n": 32,
+        "train_blocks": 44,
+        "test_blocks": 12
+      },
+      "repeat_4_fold_1": {
+        "config_id": 3,
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 10,
+        "min_samples_leaf": 10,
+        "l2_regularization": 1.0,
+        "inner_mean_mae_m": 5.860886582396747,
+        "train_n": 136,
+        "test_n": 24,
+        "train_blocks": 45,
+        "test_blocks": 11
+      },
+      "repeat_4_fold_2": {
+        "config_id": 1,
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 5,
+        "min_samples_leaf": 10,
+        "l2_regularization": 1.0,
+        "inner_mean_mae_m": 5.050734034780696,
+        "train_n": 130,
+        "test_n": 30,
+        "train_blocks": 45,
+        "test_blocks": 11
+      },
+      "repeat_4_fold_3": {
+        "config_id": 2,
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 10,
+        "min_samples_leaf": 5,
+        "l2_regularization": 1.0,
+        "inner_mean_mae_m": 4.547584546652582,
+        "train_n": 120,
+        "test_n": 40,
+        "train_blocks": 45,
+        "test_blocks": 11
+      },
+      "repeat_4_fold_4": {
+        "config_id": 3,
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 10,
+        "min_samples_leaf": 10,
+        "l2_regularization": 1.0,
+        "inner_mean_mae_m": 5.133549897976166,
+        "train_n": 126,
+        "test_n": 34,
+        "train_blocks": 45,
+        "test_blocks": 11
+      }
+    },
+    "baseline_metrics_source": "outputs/metrics/step26_station_target_spatial_cv_metrics.csv; read and retained without edits"
+  },
+  "software": {
+    "python": "3.11.9",
+    "scikit_learn": "1.9.1",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6"
+  },
+  "input_sha256": {
+    "data\\processed\\final_groundwater_features_v2.csv": "10DF0ABF3AD33AD4B25BA447EC8EDA878721319449E31013EBC448291D6C0DA1",
+    "data\\processed\\groundwater_depth_regression_dataset.csv": "1B42697DBB77AB9A1CD733AA2AFA2A1C3D3314EDB1DB2571C89DCCD0B517138D",
+    "gis\\derived\\Anantapur_GroundwaterPotential_CNN_8Band_UTM43N.tif": "124221E2D8009A49074F92B11F1BF0CF22CA2A481F3F00C1DDDE18873B03E2FB",
+    "outputs\\predictions\\step17_oof_predictions_baselines.csv": "F45207EBF3BC5A397584AEA3AC1BD320CA08701AEAFEA43F3CF7348D73174DAC",
+    "outputs\\predictions\\step17_oof_predictions_qi.csv": "2BE4DC7987BEFD180315596DF012E9E5A337E8D20B4B8201256B11842E5EA9B7",
+    "outputs\\metrics\\step26_station_target_spatial_cv_metrics.csv": "2AF4311650AE394DBC201D87D8FA2B6DBF4DFC5EFD5194C2B073AE8091F11D92",
+    "outputs/metrics/step17_qiea_selected_configs.csv": "9AB09CAA37B8F7058CAAFD23D5802DFA3461703806B9057BAFD861CEB6D3110F",
+    "outputs/metrics/step17_qi_checkpoints/fold0.json": "417D7206D2009B81668B4C26989D253604DCC321214816A5FBF9725CC8293D73",
+    "outputs/metrics/step17_qi_checkpoints/fold1.json": "D34F7CA2C44C8990015CD203EEE919AB8EF635F460E91CDC7176253D82502515",
+    "outputs/metrics/step17_qi_checkpoints/fold2.json": "FB3BD2C7A46846F3B33E5822FA015D6749DFD78E091780D0F958EBE1996B3FE7",
+    "outputs/metrics/step17_qi_checkpoints/fold3.json": "81D799F0B0BD18CF9D99F91894F88E68206208EEB2FE902E707F8635620CDD9F",
+    "outputs/metrics/step17_qi_checkpoints/fold4.json": "074D8F764F75F4337C6FD780369D9649B47ED8B7818416188DA6C14A4BC479C3"
+  }
+}

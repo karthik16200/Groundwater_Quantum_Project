@@ -1,0 +1,4 @@
+measure,value_column,units,n_coordinate_groups,k_neighbors,moran_i,permutation_p_two_sided,permutations,permutation_mean,null_expectation,permutation_q_value_across_three_measures
+all_season_station_mean,all_season_mean_m_bgl,m bgl,192,8,0.11485123,0.0015,1999,-0.0041394104,-0.0052356021,0.003
+station_november_mean,november_mean_m_bgl,m bgl,186,8,0.11185157,0.002,1999,-0.0049994973,-0.0054054054,0.003
+station_november_sen_slope,november_sen_slope_m_per_year,m/year,58,8,-0.038190372,0.7145,1999,-0.015158785,-0.01754386,0.7145

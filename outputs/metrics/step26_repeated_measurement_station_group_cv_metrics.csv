@@ -1,0 +1,9 @@
+analysis,negative_record_excluded,model,n_readings,n_stations,folds,pooled_r2,mae_m,rmse_m,station_balanced_mae_m,n_negative_readings_in_analysis
+station_grouped_repeated_measurements,False,train_mean_baseline,5755,201,5,-0.004595122031576526,5.185278055345671,7.457684750473932,5.624963605495842,1
+station_grouped_repeated_measurements,False,rf_static_features,5755,201,5,-0.34883520050413885,6.259049550852519,8.641476118929658,6.196053248378795,1
+station_grouped_repeated_measurements,False,rf_static_plus_season_year,5755,201,5,-0.16419754625731264,5.732065005877364,8.028267382587128,5.917046996450803,1
+station_grouped_repeated_measurements,False,ridge_static_plus_season_year,5755,201,5,-0.03589139224131732,5.305986124139958,7.572958914342741,5.516063442415602,1
+station_grouped_repeated_measurements,True,train_mean_baseline,5754,201,5,-0.004677240912069003,5.193383597631274,7.457420940314789,5.6299084176327225,0
+station_grouped_repeated_measurements,True,rf_static_features,5754,201,5,-0.35419641719864514,6.234542917342549,8.657972578820281,6.201833358763971,0
+station_grouped_repeated_measurements,True,rf_static_plus_season_year,5754,201,5,-0.23356186993189487,5.856496979461858,8.263344217652861,5.925810509878349,0
+station_grouped_repeated_measurements,True,ridge_static_plus_season_year,5754,201,5,-0.08218236327209305,5.469207290823314,7.739726276432449,5.624040154753787,0

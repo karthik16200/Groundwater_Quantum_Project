@@ -1,0 +1,93 @@
+{
+  "artifact": "potential_rf_baseline.joblib",
+  "relative_path": "models/random_forest/_superseded_step10_draft/potential_rf_baseline.joblib",
+  "type": "sklearn.pipeline.Pipeline",
+  "purpose": "Saved scikit-learn preprocessing/model pipeline.",
+  "pipeline": [
+    {
+      "name": "preprocessor",
+      "type": "sklearn.compose._column_transformer.ColumnTransformer",
+      "parameters": {
+        "n_jobs": null
+      },
+      "transformers": [
+        {
+          "name": "numeric",
+          "type": "sklearn.pipeline.Pipeline",
+          "columns": [
+            "elevation_m",
+            "slope_deg",
+            "profile_curvature",
+            "twi",
+            "drainage_density_km_per_km2",
+            "dist_to_drainage_m",
+            "dist_to_waterbody_m",
+            "aspect_sin",
+            "aspect_cos"
+          ],
+          "steps": [
+            {
+              "name": "imputer",
+              "type": "sklearn.impute._base.SimpleImputer",
+              "feature_names": [
+                "elevation_m",
+                "slope_deg",
+                "profile_curvature",
+                "twi",
+                "drainage_density_km_per_km2",
+                "dist_to_drainage_m",
+                "dist_to_waterbody_m",
+                "aspect_sin",
+                "aspect_cos"
+              ]
+            },
+            {
+              "name": "scaler",
+              "type": "sklearn.preprocessing._data.RobustScaler",
+              "input_feature_count": 9
+            }
+          ]
+        }
+      ],
+      "feature_names": [
+        "elevation_m",
+        "slope_deg",
+        "profile_curvature",
+        "twi",
+        "drainage_density_km_per_km2",
+        "dist_to_drainage_m",
+        "dist_to_waterbody_m",
+        "aspect_sin",
+        "aspect_cos"
+      ]
+    },
+    {
+      "name": "classifier",
+      "type": "sklearn.ensemble._forest.RandomForestClassifier",
+      "parameters": {
+        "n_estimators": 300,
+        "max_depth": null,
+        "min_samples_split": 2,
+        "min_samples_leaf": 2,
+        "max_features": "sqrt",
+        "criterion": "gini",
+        "class_weight": "balanced",
+        "random_state": 42,
+        "n_jobs": -1
+      },
+      "input_feature_count": 9
+    }
+  ],
+  "input_feature_count": 9,
+  "feature_names": [
+    "elevation_m",
+    "slope_deg",
+    "profile_curvature",
+    "twi",
+    "drainage_density_km_per_km2",
+    "dist_to_drainage_m",
+    "dist_to_waterbody_m",
+    "aspect_sin",
+    "aspect_cos"
+  ]
+}

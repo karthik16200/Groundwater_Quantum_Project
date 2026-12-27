@@ -1,0 +1,259 @@
+{
+  "source": "data\\groundwater\\Anantapur_CGWB_WaterLevel_long.csv",
+  "provenance_note": "Government-sourced CGWB observations re-published by craigdsouza/cgwb; that repository reports receipt by email from CGWB and credits Tejasvi Hora. The original email was not independently inspected in this run.",
+  "measurement_unit": "metres below ground level (m bgl), per project provenance record",
+  "interpretation": "larger positive values mean a deeper water table; negative values retained and flagged for review",
+  "n_rows": 5755,
+  "n_stations": 201,
+  "date_min": "1996-05-01",
+  "date_max": "2017-01-01",
+  "quarter_labels": [
+    "May 1996",
+    "Aug 1996",
+    "Nov 1996",
+    "Jan 1997",
+    "May 1997",
+    "Aug 1997",
+    "Nov 1997",
+    "Jan 1998",
+    "May 1998",
+    "Aug 1998",
+    "Nov 1998",
+    "Jan 1999",
+    "May 1999",
+    "Aug 1999",
+    "Nov 1999",
+    "Jan 2000",
+    "May 2000",
+    "Aug 2000",
+    "Nov 2000",
+    "Jan 2001",
+    "May 2001",
+    "Aug 2001",
+    "Nov 2001",
+    "Jan 2002",
+    "May 2002",
+    "Aug 2002",
+    "Nov 2002",
+    "Jan 2003",
+    "May 2003",
+    "Aug 2003",
+    "Nov 2003",
+    "Jan 2004",
+    "May 2004",
+    "Aug 2004",
+    "Nov 2004",
+    "Jan 2005",
+    "May 2005",
+    "Aug 2005",
+    "Nov 2005",
+    "Jan 2006",
+    "May 2006",
+    "Aug 2006",
+    "Nov 2006",
+    "Jan 2007",
+    "May 2007",
+    "Aug 2007",
+    "Nov 2007",
+    "Jan 2008",
+    "May 2008",
+    "Aug 2008",
+    "Nov 2008",
+    "Jan 2009",
+    "May 2009",
+    "Aug 2009",
+    "Nov 2009",
+    "Jan 2010",
+    "May 2010",
+    "Aug 2010",
+    "Nov 2010",
+    "Jan 2011",
+    "May 2011",
+    "Aug 2011",
+    "Nov 2011",
+    "Jan 2012",
+    "May 2012",
+    "Nov 2012",
+    "Jan 2013",
+    "May 2013",
+    "Nov 2013",
+    "Jan 2014",
+    "May 2014",
+    "Aug 2014",
+    "Nov 2014",
+    "Jan 2015",
+    "May 2015",
+    "Aug 2015",
+    "Nov 2015",
+    "Jan 2016",
+    "May 2016",
+    "Aug 2016",
+    "Nov 2016",
+    "Jan 2017"
+  ],
+  "months_present": {
+    "1": 1529,
+    "5": 1424,
+    "8": 1351,
+    "11": 1451
+  },
+  "missing_depth_rows": 0,
+  "missing_coordinate_rows": 0,
+  "duplicate_station_date_rows": 0,
+  "duplicate_well_codes_in_station_feature_table": 0,
+  "duplicate_coordinate_station_rows": 18,
+  "duplicate_coordinate_groups": 9,
+  "stations_with_coordinate_changes": 0,
+  "feature_station_codes_missing_from_observations": [],
+  "observation_station_codes_missing_features": [],
+  "stations_inside_project_boundary": 201,
+  "n_negative_depth_rows": 1,
+  "negative_depth_records": [
+    {
+      "WLCODE": "W04599",
+      "quarter": "Aug 2004",
+      "depth_to_water_m": -0.7
+    }
+  ],
+  "depth_min_m": -0.7,
+  "depth_max_m": 71.01,
+  "n_sites_by_type": {
+    "Bore Well": 122,
+    "Dug Well": 79
+  },
+  "observations_per_station_min_median_max": [
+    1,
+    17.0,
+    81
+  ],
+  "stations_with_one_observation": 7,
+  "stations_with_all_four_season_months": 182,
+  "latest_reading_year_min_max": [
+    1996,
+    2017
+  ],
+  "latest_reading_before_2015": 141,
+  "measurement_rows_per_year_min_max": [
+    19,
+    474
+  ],
+  "stations_per_year_min_max": [
+    19,
+    129
+  ],
+  "step25_rainfall_feature_accepted": false,
+  "step25_rainfall_note": "No newly verified Step 25 rainfall feature is used; the available draft failed observation coverage QA.",
+  "target_classification_separation": "CGWB depth regression uses measured m bgl observations; SOI PERENNIAL/DRY remains a separate well-status proxy classification target.",
+  "seasonal_depth_summary": [
+    {
+      "month": 1,
+      "season": "January (winter)",
+      "observations": 1529,
+      "mean_m": 9.299306736429038,
+      "median_m": 7.56,
+      "sd_m": 7.596600777139648,
+      "q25_m": 4.32,
+      "q75_m": 12.06
+    },
+    {
+      "month": 5,
+      "season": "May (pre-monsoon)",
+      "observations": 1424,
+      "mean_m": 11.18256320224719,
+      "median_m": 9.52,
+      "sd_m": 7.94373001950893,
+      "q25_m": 6.14,
+      "q75_m": 13.77
+    },
+    {
+      "month": 8,
+      "season": "August (monsoon)",
+      "observations": 1351,
+      "mean_m": 9.69040710584752,
+      "median_m": 8.22,
+      "sd_m": 7.158286484187233,
+      "q25_m": 5.03,
+      "q75_m": 12.42
+    },
+    {
+      "month": 11,
+      "season": "November (post-monsoon)",
+      "observations": 1451,
+      "mean_m": 7.8591247415575465,
+      "median_m": 6.66,
+      "sd_m": 6.613178420366504,
+      "q25_m": 3.37,
+      "q75_m": 10.43
+    }
+  ],
+  "temporal_analysis": {
+    "paired_seasonal_station_year_differences": {
+      "May_minus_January": {
+        "n_station_year_pairs": 1138,
+        "n_stations": 170,
+        "mean_difference_m": 1.6015202108963094,
+        "median_difference_m": 1.4249999999999998,
+        "q25_m": -0.4600000000000006,
+        "q75_m": 3.92
+      },
+      "November_minus_August": {
+        "n_station_year_pairs": 1140,
+        "n_stations": 173,
+        "mean_difference_m": -1.8143333333333334,
+        "median_difference_m": -1.0750000000000002,
+        "q25_m": -3.285,
+        "q75_m": 0.07000000000000012
+      },
+      "November_minus_May": {
+        "n_station_year_pairs": 1205,
+        "n_stations": 172,
+        "mean_difference_m": -3.2467883817427388,
+        "median_difference_m": -2.210000000000001,
+        "q25_m": -5.3,
+        "q75_m": -0.039999999999999813
+      }
+    },
+    "november_early_late_station_comparison": {
+      "early_period": "1998-2007",
+      "late_period": "2008-2016",
+      "stations_with_at_least_2_readings_in_each_period": 43,
+      "early_late_spearman_station_mean": 0.8322259136212624,
+      "mean_late_minus_early_m": 0.23032585825027685,
+      "median_late_minus_early_m": 0.44099999999999895
+    }
+  },
+  "same_station_cohort_latest_vs_november": {
+    "n_matched_stations": 160,
+    "latest_vs_november_spearman": 0.7773477442000171,
+    "latest_minus_november_mean_m": 1.1938776282809467,
+    "latest_minus_november_median_m": 0.9299999999999997,
+    "fraction_latest_deeper_than_november_mean": 0.61875
+  },
+  "interpretation_limits": [
+    "Year-by-year survey station counts vary, so raw annual means/medians mix temporal change with changing station composition.",
+    "Station-grouped panel validation holds all measurements from a station out together, but random station folds may still place geographically close stations on opposite sides.",
+    "The 20 km block validation is more conservative for spatial generalization and has only a small number of blocks.",
+    "Rainfall, geology/lithology and soil are not accepted model-ready features; the Step 25 rainfall draft failed coverage QA.",
+    "These observational analyses do not establish causal effects of monsoon season, rainfall or terrain."
+  ],
+  "outputs": {
+    "station_temporal_coverage": "outputs/metrics/step26_station_temporal_coverage.csv",
+    "monthly_depth_summary": "outputs/metrics/step26_monthly_depth_summary.csv",
+    "year_month_depth_summary": "outputs/metrics/step26_year_month_depth_summary.csv",
+    "paired_station_year_season_differences": "outputs/metrics/step26_paired_station_year_season_differences.csv",
+    "target_cohort_summary": "outputs/metrics/step26_target_cohort_summary.csv",
+    "station_target_spatial_cv_metrics": "outputs/metrics/step26_station_target_spatial_cv_metrics.csv",
+    "station_target_spatial_cv_oof": "outputs/metrics/step26_station_target_spatial_cv_oof.csv",
+    "same_station_cohort_latest_vs_november_cv_metrics": "outputs/metrics/step26_same_station_cohort_latest_vs_november_cv_metrics.csv",
+    "postmonsoon_sample_size_sensitivity": "outputs/metrics/step26_postmonsoon_sample_size_sensitivity.csv",
+    "repeated_measurement_station_group_cv_metrics": "outputs/metrics/step26_repeated_measurement_station_group_cv_metrics.csv",
+    "repeated_measurement_station_group_cv_oof": "outputs/metrics/step26_repeated_measurement_station_group_cv_oof.csv",
+    "prior_step17_target_cv_results_copy": "outputs/metrics/step26_prior_step17_target_cv_results_copy.csv",
+    "prior_spatial_cv_comparison": "outputs/metrics/step26_prior_spatial_cv_comparison.csv",
+    "figures": [
+      "outputs\\figures\\step26_cgwb_monthly_depth_distribution.png",
+      "outputs\\figures\\step26_cgwb_annual_season_depth.png",
+      "outputs\\figures\\step26_cgwb_target_cv_comparison.png"
+    ]
+  }
+}

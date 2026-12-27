@@ -1,0 +1,47 @@
+# =====================================================================
+# Groundwater_Quantum_Project - Python dependencies
+# Tested against Python 3.12 in the current execution environment.
+# Some geospatial packages (GDAL/rasterio/geopandas) are NOT YET
+# installed/verified in this environment as of Step 1 - see
+# PROJECT_STATUS.md "Known Issues" before relying on them.
+# =====================================================================
+
+# --- Core numerical / data handling ---
+numpy
+pandas
+scipy
+pyyaml
+
+# --- Machine learning ---
+scikit-learn
+pysheds
+joblib
+shap
+
+# --- Deep learning (TensorFlow CPU build; provides the standard `tensorflow` import) ---
+tensorflow_cpu
+
+# --- Quantum-inspired optimization ---
+# (classical simulation of quantum-inspired heuristics; NOT real quantum hardware)
+# No official "quantum-inspired" package is assumed yet - implemented from
+# scratch in src/optimization/. Revisit if a suitable library is identified.
+
+# --- Geospatial / GIS ---
+rasterio
+geopandas
+shapely
+fiona
+pyproj
+rioxarray
+
+# --- Visualization ---
+matplotlib
+seaborn
+
+# --- Reporting ---
+jinja2
+flask
+
+# --- Testing ---
+pytest
+statsmodels

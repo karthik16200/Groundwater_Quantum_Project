@@ -1,0 +1,24 @@
+Dataset,Column,N,N_missing,Mean,Std,Min,P25,Median,P75,Max,N_outliers_z3
+groundwater_potential_dataset,elevation_m,6076,0,547.9729,133.6439,220.96,459.7957,571.0109,661.8032,824.4087,0.0
+groundwater_potential_dataset,slope_deg,6076,0,1.1259,0.9754,0.0079,0.6186,0.9734,1.4031,27.8465,67.0
+groundwater_potential_dataset,aspect_deg,6076,0,173.9311,109.2926,0.0,73.8934,169.0684,273.2072,359.9605,0.0
+groundwater_potential_dataset,profile_curvature,6076,0,-0.0,0.0002,-0.0025,-0.0001,-0.0,0.0,0.0036,76.0
+groundwater_potential_dataset,twi,6076,0,10.6477,2.0565,6.3484,9.2911,9.8885,11.3219,20.6593,96.0
+groundwater_potential_dataset,drainage_density_km_per_km2,6076,0,0.8268,0.379,0.0,0.5894,0.8252,1.0905,3.4188,16.0
+groundwater_potential_dataset,dist_to_drainage_m,6076,0,271.8702,240.1633,0.0,90.0,201.2461,371.0795,2167.4871,76.0
+groundwater_potential_dataset,dist_to_waterbody_m,6076,0,1084.7445,949.2276,0.0,450.0,829.759,1451.2064,7895.4165,109.0
+groundwater_potential_dataset,aspect_sin,6076,0,0.0364,0.705,-1.0,-0.67,0.0834,0.7316,1.0,0.0
+groundwater_potential_dataset,aspect_cos,6076,0,0.0896,0.7027,-1.0,-0.5962,0.1751,0.7776,1.0,0.0
+groundwater_potential_dataset,target_well_status (class balance),6076,0,class1(Perennial)=6051,class0(Dry)=25,ratio=242.0:1,,,,,
+groundwater_vulnerability_dataset,elevation_m,23469,0,482.1035,126.8893,212.7015,382.8488,474.6729,578.1324,949.8229,21.0
+groundwater_vulnerability_dataset,slope_deg,23469,0,2.471,4.013,0.0,0.6648,1.1196,2.0584,33.9424,736.0
+groundwater_vulnerability_dataset,aspect_deg,23469,0,172.1284,106.7672,0.0,76.4296,166.1574,266.5767,359.9474,0.0
+groundwater_vulnerability_dataset,profile_curvature,23469,0,-0.0,0.0004,-0.0036,-0.0001,-0.0,0.0001,0.0045,684.0
+groundwater_vulnerability_dataset,twi,23469,0,10.0229,2.1064,5.6435,8.9022,9.6213,10.6573,23.077,464.0
+groundwater_vulnerability_dataset,drainage_density_km_per_km2,23469,0,0.6522,0.4271,0.0,0.3242,0.6484,0.9431,4.244,74.0
+groundwater_vulnerability_dataset,dist_to_drainage_m,23469,0,431.6962,322.8913,0.0,180.0,371.0795,636.3961,3818.3767,174.0
+groundwater_vulnerability_dataset,dist_to_waterbody_m,23469,0,1579.0728,1204.4819,0.0,725.6032,1328.8341,2139.2756,9259.5088,389.0
+groundwater_vulnerability_dataset,well_density_per_km2,23469,0,1.2613,1.4812,0.0,0.0,0.6549,1.9648,15.0637,392.0
+groundwater_vulnerability_dataset,aspect_sin,23469,0,0.0552,0.7051,-1.0,-0.6426,0.1027,0.7531,1.0,0.0
+groundwater_vulnerability_dataset,aspect_cos,23469,0,0.0509,0.7051,-1.0,-0.6536,0.0992,0.7523,1.0,0.0
+groundwater_vulnerability_dataset,target_vulnerability_index,0,23469,NOT_AVAILABLE,see reports/vulnerability_target_methodology.md,,,,,,

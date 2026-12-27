@@ -1,0 +1,156 @@
+{
+  "title": "Anantapur District Groundwater Potential - Final Map (Step 22)",
+  "project_title": "Quantum-Inspired Deep Learning Models for Mapping of Groundwater Potential",
+  "scope": "Groundwater POTENTIAL only. No groundwater vulnerability map or layer exists in this project.",
+  "study_area": "Anantapur District, Andhra Pradesh, India",
+  "date_generated": "2026-10-03",
+  "model": {
+    "selected_model": "DNN (multilayer perceptron, 9 input channels)",
+    "selection_rule": "Highest pooled out-of-fold PR-AUC among {Random Forest, DNN, CNN, Quantum-Inspired CNN}, rule pre-declared before results were computed (src/visualization/step17_final_map.py)",
+    "pooled_oof_pr_auc_by_model": {
+      "rf": 0.0928848908093231,
+      "dnn": 0.1122121652554574,
+      "cnn": 0.1058982573047286,
+      "qi_cnn": 0.0762153481807141
+    },
+    "training_target": "PERENNIAL/DRY well-status proxy (6,051 PERENNIAL, 25 DRY) - NOT a direct groundwater-potential measurement; see reports/TARGET_DEFINITION.md",
+    "final_model_trained_on": "All 6,076 labelled wells (refit after cross-validation selection)"
+  },
+  "input_datasets": {
+    "feature_stack": "gis/derived/Anantapur_GroundwaterPotential_CNN_8Band_UTM43N.tif (8 bands: elevation, slope, aspect, profile curvature, TWI, drainage density, distance to drainage, distance to waterbody)",
+    "well_density_excluded": "Yes - excluded from this model to prevent target leakage (see reports/CNN_FEATURE_STACK_AUDIT.md)",
+    "missing_layers_not_used": [
+      "rainfall",
+      "soil",
+      "geology/lithology",
+      "LULC",
+      "NDVI",
+      "lineaments"
+    ]
+  },
+  "crs": "EPSG:32643 (WGS 84 / UTM zone 43N)",
+  "resolution_m": 90,
+  "grid_size": "2064 x 1909 pixels",
+  "nodata": {
+    "continuous_and_uncertainty": -9999.0,
+    "classified": 0
+  },
+  "classification_methodology": {
+    "method": "Equal-area quintiles of the model's own potential-index score distribution across all valid district pixels",
+    "classes": {
+      "1": "Very Low",
+      "2": "Low",
+      "3": "Moderate",
+      "4": "High",
+      "5": "Very High"
+    },
+    "class_break_values_potential_index": [
+      0.9901917934417724,
+      0.9994946122169495,
+      0.9999662637710571,
+      0.9999991655349731
+    ],
+    "important_caveat": "Classes are RELATIVE to this model's own score distribution across Anantapur District, NOT independently calibrated absolute categories (e.g. not validated against measured well yields). A 'Very Low' pixel means low relative to the rest of the district under this model, not a validated absolute potential class."
+  },
+  "raster_verification": {
+    "continuous_potential": {
+      "path": "Anantapur_Groundwater_Potential_Final.tif",
+      "crs": "EPSG:32643",
+      "resolution_m": 90.0,
+      "width": 2064,
+      "height": 1909,
+      "nodata": -9999.0,
+      "valid_pixels": 2347844,
+      "value_range": [
+        0.0014966726303100586,
+        1.0
+      ],
+      "all_checks_pass": true
+    },
+    "classified_potential": {
+      "path": "Anantapur_Groundwater_Potential_Classes.tif",
+      "crs": "EPSG:32643",
+      "resolution_m": 90.0,
+      "width": 2064,
+      "height": 1909,
+      "nodata": 0.0,
+      "valid_pixels": 2347844,
+      "value_range": [
+        1.0,
+        5.0
+      ],
+      "all_checks_pass": true
+    },
+    "uncertainty": {
+      "path": "Anantapur_Groundwater_Potential_Uncertainty.tif",
+      "crs": "EPSG:32643",
+      "resolution_m": 90.0,
+      "width": 2064,
+      "height": 1909,
+      "nodata": -9999.0,
+      "valid_pixels": 2347844,
+      "value_range": [
+        2.706583871955881e-12,
+        0.46168917417526245
+      ],
+      "all_checks_pass": true
+    },
+    "boundary_clip_check": {
+      "valid_pixel_footprint_km2": 19017.5,
+      "district_boundary_km2": 19246.5,
+      "ratio": 0.9881,
+      "interpretation": "ratio close to 1.0 confirms the raster is genuinely clipped to the district boundary, not just a rectangular bounding box; the small gap is DEM-edge NoData in terrain-derived layers (slope/aspect/curvature), not an unclipped extent"
+    }
+  },
+  "classified_area_by_class_km2": [
+    {
+      "class_id": 1,
+      "class_name": "Very Low",
+      "area_km2": 3803.5089
+    },
+    {
+      "class_id": 2,
+      "class_name": "Low",
+      "area_km2": 3803.436
+    },
+    {
+      "class_id": 3,
+      "class_name": "Moderate",
+      "area_km2": 3801.7917
+    },
+    {
+      "class_id": 4,
+      "class_name": "High",
+      "area_km2": 3759.2343
+    },
+    {
+      "class_id": 5,
+      "class_name": "Very High",
+      "area_km2": 3849.5655
+    }
+  ],
+  "validation_summary": {
+    "n_points": 6076,
+    "mean_absolute_error": 0.14982393334576935,
+    "median_absolute_error": 0.12439453601837155,
+    "pct_correct_at_0_5": 98.15668202764977
+  },
+  "processing": [
+    "8-band feature stack built and verified (Step 17, reports/CNN_FEATURE_STACK_AUDIT.md)",
+    "Buffered 5-fold spatial-block cross-validation (Step 17, reports/SPATIAL_VALIDATION_AUDIT.md)",
+    "RF/DNN/CNN/QI-CNN trained and compared; DNN selected by pre-declared rule (Step 17/20)",
+    "DNN re-fit on all 6,076 labelled wells; full-district prediction generated pixel-by-pixel",
+    "Classified into 5 equal-area relative classes",
+    "Uncertainty computed as 3-seed DNN ensemble standard deviation (genuine ensemble; Step 18 bug fix - was previously a single-model placeholder)",
+    "This step (22): rasters re-verified directly (CRS/resolution/extent/NoData/boundary-clip/value-range); validation points and classified polygons exported as GIS vector products; metadata written"
+  ],
+  "limitations": [
+    "Classification target is a well-status PROXY (PERENNIAL/DRY), not a direct groundwater-potential measurement",
+    "Only 25 DRY wells exist project-wide, and all are spatially clustered in one ~19x9 km region - see reports/DATA_QUALITY_REPORT.md and reports/FINAL_LIMITATIONS.md",
+    "49.2% of the district is more than 5 km from any labelled well (reports/STEP21_EXPLAINABILITY_UNCERTAINTY_SENSITIVITY.md Part B4) - predictions there are extrapolations, not interpolations; see Anantapur_Extrapolation_Distance_to_Nearest_Well.tif",
+    "6 scientifically relevant layers (rainfall, soil, geology, LULC, NDVI, lineaments) were never obtained and are not part of this model - see MISSING_DATA.md",
+    "Model selection (DNN over RF/CNN/QI-CNN) is not statistically confident - all models' pooled PR-AUC confidence intervals overlap (reports/STEP17_MODEL_COMPARISON.md)",
+    "Classes are relative (equal-area quintiles), not independently calibrated against field-measured groundwater potential",
+    "This is a groundwater POTENTIAL map only - no groundwater vulnerability assessment exists in this project"
+  ]
+}

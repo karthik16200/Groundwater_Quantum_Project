@@ -1,0 +1,151 @@
+{
+  "step": 31,
+  "status": "analysis complete; no models retrained",
+  "target": "P(DRY) from the PERENNIAL/DRY well-status proxy; final potential score is 1-P(DRY)",
+  "n_observations": 6076,
+  "perennial_count": 6051,
+  "dry_count": 25,
+  "input_table_sha256": "10df0abf3ad33ad4b25ba447ec8eda878721319449e31013ebc448291d6c0da1",
+  "models": {
+    "RF": {
+      "path": "models/random_forest/rf_potential_step17_final.joblib",
+      "sha256": "ad72058d1265e214a2fed48950e6badefa545786c3a8d9ca1b5a916bf69eecf5",
+      "input_feature_mask": [
+        "elevation_m",
+        "slope_deg",
+        "profile_curvature",
+        "twi",
+        "drainage_density_km_per_km2",
+        "dist_to_drainage_m",
+        "dist_to_waterbody_m",
+        "aspect_sin",
+        "aspect_cos"
+      ],
+      "saved_input_shape": 9,
+      "baseline_in_sample_pr_auc_dry": 1.0000000000000002,
+      "min_p_dry": 0.0,
+      "max_p_dry": 0.8650158560425473,
+      "serialized_scikit_learn_version": "1.8.0 (unpickle warning)"
+    },
+    "DNN": {
+      "path": "models/dnn/dnn_potential_step17_final.keras",
+      "sha256": "296819dd7449909b2045f5cb934c320638d90680806e96eb4fa4a63d7354c134",
+      "input_feature_mask": [
+        "elevation_m",
+        "slope_deg",
+        "profile_curvature",
+        "twi",
+        "drainage_density_km_per_km2",
+        "dist_to_drainage_m",
+        "dist_to_waterbody_m",
+        "aspect_sin",
+        "aspect_cos"
+      ],
+      "saved_input_shape": [
+        9
+      ],
+      "baseline_in_sample_pr_auc_dry": 0.4649969070692391,
+      "min_p_dry": 3.2060329402473276e-17,
+      "max_p_dry": 0.9974148869514465
+    },
+    "CNN": {
+      "path": "models/cnn/cnn_potential_step17_final.keras",
+      "sha256": "8c104d6f4dcd2df4ba7959feb1ecf350ef5cb4b31d8237acfb03659fd3afbfee",
+      "input_feature_mask": [
+        "elevation_m",
+        "slope_deg",
+        "profile_curvature",
+        "twi",
+        "drainage_density_km_per_km2",
+        "dist_to_drainage_m",
+        "dist_to_waterbody_m",
+        "aspect_sin",
+        "aspect_cos"
+      ],
+      "saved_input_shape": [
+        9,
+        9,
+        9
+      ],
+      "baseline_in_sample_pr_auc_dry": 0.6833352738994738,
+      "min_p_dry": 2.184600015353478e-30,
+      "max_p_dry": 0.9991574287414551
+    },
+    "QI-CNN": {
+      "path": "models/quantum_inspired/qi_cnn_potential_step17_final.keras",
+      "sha256": "3a859ad711100f4fc66f1c4adc8dee4365bf34f5ce346786483484966f999074",
+      "input_feature_mask": [
+        "elevation_m",
+        "slope_deg",
+        "profile_curvature",
+        "twi",
+        "dist_to_drainage_m",
+        "dist_to_waterbody_m",
+        "aspect_sin",
+        "aspect_cos"
+      ],
+      "saved_input_shape": [
+        11,
+        11,
+        8
+      ],
+      "baseline_in_sample_pr_auc_dry": 0.5986379003698842,
+      "min_p_dry": 0.0,
+      "max_p_dry": 0.9999935626983643
+    }
+  },
+  "saved_oof_file_sha256": "ae64d0c6dae9b1b1da9b52c7576294506aac7f969aca90f0d98eeb050ababa68",
+  "spatial_partition": "existing 5-km Step 17 spatial blocks; within-block permutation only",
+  "permutation_repeats": 5,
+  "seed": 3107,
+  "pdp_background_n": 256,
+  "integrated_gradients_steps": 24,
+  "explanation_sample_n": 256,
+  "explanation_sample_dry": 25,
+  "methods": {
+    "RF": "TreeSHAP, global and within-block permutation, center-point PDP, two-way PDP",
+    "DNN": "PermutationSHAP on stratified explanation sample, global and within-block permutation, center-point PDP, two-way PDP",
+    "CNN": "Patch-channel occlusion and integrated gradients; point-centre PDP; two-way PDP",
+    "QI-CNN": "Patch-channel occlusion and integrated gradients using the saved QIEA-selected mask; point-centre PDP; two-way PDP"
+  },
+  "unavailable_features": {
+    "rainfall_time_series": "Only a rejected long-term CHIRPS climatology draft exists; it is not in the accepted feature table.",
+    "soil_properties": "No verified soil layer is present in the accepted feature table.",
+    "geology_lithology": "No verified geology/lithology layer is present in the accepted feature table.",
+    "land_use_land_cover": "No verified LULC layer is present in the accepted feature table.",
+    "ndvi": "No verified NDVI layer is present in the accepted feature table.",
+    "lineament_density": "No verified lineament layer is present in the accepted feature table.",
+    "distance_to_lineaments": "No verified lineament layer is present in the accepted feature table."
+  },
+  "limitations": [
+    "All saved Step 17 final models were fitted on the full 6,076-label cohort; final-model AP permutation drops are in-sample diagnostics.",
+    "Only RF has a saved held-out feature-permutation result; there are no fold-specific model weights for comparable held-out explanations across all four architectures.",
+    "The 25 DRY labels are spatially clustered; location-only RF has an existing spatial OOF AP near 0.98.",
+    "No causal interpretation, quantum advantage, missing-layer imputation or groundwater-vulnerability objective is used.",
+    "Spatial explanation maps show values only at sampled labelled wells; no attribution interpolation is performed."
+  ],
+  "pdp_background_dry_count": 3,
+  "runtime_versions": {
+    "python": "3.11.9",
+    "scikit_learn": "1.9.1",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "shap": "0.51.0",
+    "tensorflow": "2.21.0"
+  },
+  "interaction_bin_count": 5,
+  "interaction_grid": "medians of five observed quantile bins; support thresholds are counted on the PDP background",
+  "pdp_quantiles": [
+    0.05,
+    0.15,
+    0.25,
+    0.35,
+    0.45,
+    0.55,
+    0.65,
+    0.75,
+    0.85,
+    0.95
+  ],
+  "shap_background_n": 64
+}

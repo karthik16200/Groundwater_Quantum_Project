@@ -1,0 +1,8 @@
+"step","relative_path","exists_in_package","file_size_bytes","file_type","relationship","note"
+"Step 25","data/external/chirps_v3/STEP25_CHIRPS_PROVENANCE.json","true","25886",".json","Dataset or provenance","Authentic source/draft retained for provenance; failed coverage QA and excluded from accepted features and models."
+"Step 25","outputs/logs/step25_chirps_run.log","true","0",".log","Execution log","Preserved run record; a log alone is not evidence of scientific validity."
+"Step 25","src/features/step25_integrate_chirps_rainfall.py","true","16572",".py","Implementation source","Authentic source/draft retained for provenance; failed coverage QA and excluded from accepted features and models."
+"Step 25","STEP25_DATA_IMPROVEMENT_REPORT.md","true","11353",".md","Report or audit","Methods, results, or audit evidence for this step."
+"Step 25","data/processed/final_groundwater_features_v3_rainfall_boundary_masked_draft.csv","true","1862895",".csv","Dataset or provenance","Authentic source/draft retained for provenance; failed coverage QA and excluded from accepted features and models."
+"Step 25","gis/derived/Anantapur_CHIRPSv3_mean_annual_precipitation_1998_2016_UTM43N.tif","true","7134493",".tif","GIS data or output","Authentic source/draft retained for provenance; failed coverage QA and excluded from accepted features and models."
+"Step 25","MISSING_DATA.md","true","14729",".md","Report or audit","Methods, results, or audit evidence for this step."

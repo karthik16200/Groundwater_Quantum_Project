@@ -1,0 +1,66 @@
+{
+  "step": 32,
+  "status": "completed from verified saved outputs; no model retraining",
+  "target": "P(DRY) for PERENNIAL/DRY well-status proxy; not direct groundwater potential",
+  "seed": 3201,
+  "bootstrap_replicates": 2000,
+  "bootstrap_unit": "5-km spatial blocks sampled with replacement; never individual wells",
+  "calibration": "10 equal-frequency raw-score bins; bin boundaries from OOF predictions only; no calibrator fitted",
+  "n": 6076,
+  "perennial": 6051,
+  "dry": 25,
+  "blocks_5km": 382,
+  "dry_bearing_5km_blocks": 7,
+  "oof_sha256": "ae64d0c6dae9b1b1da9b52c7576294506aac7f969aca90f0d98eeb050ababa68",
+  "feature_table_sha256": "10df0abf3ad33ad4b25ba447ec8eda878721319449e31013ebc448291d6c0da1",
+  "spatial_design": "5-km blocks, 2-km buffer, five folds; reconstructed fold IDs matched saved predictions",
+  "step29_seed_runs": "seeds 42 and 2027; refit and partitions both vary, not a pure initialization comparison",
+  "step28_complete_seeds": [
+    2027,
+    31415
+  ],
+  "step28_partial_seed_excluded": 27182,
+  "raster_sources": {
+    "step32_dnn_three_seed_score_sd.tif": {
+      "source": "outputs\\maps\\Anantapur_Groundwater_Potential_Uncertainty.tif",
+      "sha256": "15f874df5865d6463689bf3bbab65515536c1d276fadfc0403f8e7071a1c2eb0",
+      "crs": "EPSG:32643",
+      "width": 2064,
+      "height": 1909,
+      "nodata": -9999.0,
+      "transform": [
+        90.0,
+        0.0,
+        689310.0,
+        0.0,
+        -90.0,
+        1685790.0
+      ]
+    },
+    "step32_distance_to_nearest_labelled_well.tif": {
+      "source": "outputs\\maps\\Anantapur_Extrapolation_Distance_to_Nearest_Well.tif",
+      "sha256": "64f2d3ec4a9d5aa27525e7a4cd6171d86a0f40988ecd01b9ad62918ad8ae9292",
+      "crs": "EPSG:32643",
+      "width": 2064,
+      "height": 1909,
+      "nodata": -9999.0,
+      "transform": [
+        90.0,
+        0.0,
+        689310.0,
+        0.0,
+        -90.0,
+        1685790.0
+      ]
+    }
+  },
+  "missing_layers_not_estimable": [
+    "rainfall time series",
+    "soil",
+    "geology/lithology",
+    "LULC",
+    "NDVI",
+    "lineaments"
+  ],
+  "saved_model_perturbation": "full-cohort fitted models; in-sample response sensitivity only, not generalization"
+}

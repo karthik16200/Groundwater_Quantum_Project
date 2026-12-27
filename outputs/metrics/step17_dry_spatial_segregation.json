@@ -1,0 +1,17 @@
+{
+ "dry_wells": 25,
+ "mean_share_of_5NN_that_are_DRY_for_DRY_wells": 0.8,
+ "dry_wells_with_>=3_of_5_NN_dry": 21,
+ "dry_wells_with_all_5NN_dry": 15,
+ "dry_cluster_bbox_km": [
+  19.3,
+  8.8
+ ],
+ "wells_in_bbox": 25,
+ "perennial_in_bbox": 0,
+ "wells_within_5km_of_any_DRY": 74,
+ "perennial_within_5km_of_any_DRY": 49,
+ "median_dist_to_nearest_other_DRY_m": 543.566743807528,
+ "median_dist_to_nearest_other_well_all_m": 286.1912098798727,
+ "area_bbox_share_of_district_extent_pct": 0.53
+}
